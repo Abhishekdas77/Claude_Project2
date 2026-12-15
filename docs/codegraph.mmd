@@ -1,0 +1,277 @@
+flowchart LR
+  subgraph scripts["scripts"]
+    scripts["scripts"]
+    scripts_codegraph["codegraph"]
+    scripts_eval_kpis["eval_kpis"]
+    scripts_eval_retrieval["eval_retrieval"]
+    scripts_eval_tokens["eval_tokens"]
+    scripts_generate_synthetic_data["generate_synthetic_data"]
+    scripts_ingest["ingest"]
+    scripts_synthetic_content["synthetic_content"]
+  end
+  subgraph src["src"]
+    src["src"]
+    src_agents["agents"]
+    src_api["api"]
+    src_config["config"]
+    src_graph["graph"]
+    src_mcp_servers["mcp_servers"]
+    src_optimization["optimization"]
+    src_pipelines["pipelines"]
+    src_prompts["prompts"]
+    src_storage["storage"]
+    src_tools["tools"]
+  end
+  subgraph src_agents["src.agents"]
+    src_agents_observability_agent["observability_agent"]
+    src_agents_red_team_batch["red_team_batch"]
+    src_agents_sre_agent["sre_agent"]
+  end
+  subgraph src_api["src.api"]
+    src_api_logging_setup["logging_setup"]
+    src_api_main["main"]
+    src_api_schemas["schemas"]
+    src_api_security["security"]
+  end
+  subgraph src_graph["src.graph"]
+    src_graph_demo["demo"]
+    src_graph_evidence["evidence"]
+    src_graph_guard["guard"]
+    src_graph_llm["llm"]
+    src_graph_nodes["nodes"]
+    src_graph_services["services"]
+    src_graph_state["state"]
+    src_graph_workflow["workflow"]
+  end
+  subgraph src_mcp_servers["src.mcp_servers"]
+    src_mcp_servers_client["client"]
+    src_mcp_servers_clinical_terminology["clinical_terminology"]
+    src_mcp_servers_common["common"]
+    src_mcp_servers_cosmos_graph["cosmos_graph"]
+    src_mcp_servers_graph_query["graph_query"]
+    src_mcp_servers_telemetry_store["telemetry_store"]
+  end
+  subgraph src_optimization["src.optimization"]
+    src_optimization_pruning["pruning"]
+    src_optimization_semantic_cache["semantic_cache"]
+    src_optimization_token_ledger["token_ledger"]
+  end
+  subgraph src_pipelines["src.pipelines"]
+    src_pipelines_index["index"]
+    src_pipelines_ingest["ingest"]
+  end
+  subgraph src_pipelines_index["src.pipelines.index"]
+    src_pipelines_index_build["build"]
+    src_pipelines_index_community["community"]
+    src_pipelines_index_embedder["embedder"]
+    src_pipelines_index_graph_store["graph_store"]
+    src_pipelines_index_hybrid_retriever["hybrid_retriever"]
+    src_pipelines_index_persistence["persistence"]
+    src_pipelines_index_state["state"]
+    src_pipelines_index_vector_index["vector_index"]
+  end
+  subgraph src_pipelines_ingest["src.pipelines.ingest"]
+    src_pipelines_ingest_chunker["chunker"]
+    src_pipelines_ingest_entity_resolver["entity_resolver"]
+    src_pipelines_ingest_loaders["loaders"]
+    src_pipelines_ingest_models["models"]
+    src_pipelines_ingest_tokens["tokens"]
+    src_pipelines_ingest_triple_extractor["triple_extractor"]
+  end
+  subgraph src_prompts["src.prompts"]
+    src_prompts_co_star["co_star"]
+  end
+  subgraph src_storage["src.storage"]
+    src_storage_blob["blob"]
+    src_storage_cache["cache"]
+    src_storage_cosmos["cosmos"]
+  end
+  subgraph src_tools["src.tools"]
+    src_tools_citation["citation"]
+    src_tools_context["context"]
+    src_tools_phi["phi"]
+    src_tools_retriever_tool["retriever_tool"]
+  end
+  scripts_eval_kpis --> scripts_eval_retrieval
+  scripts_eval_kpis --> scripts_eval_tokens
+  scripts_eval_kpis --> src_agents_red_team_batch
+  scripts_eval_kpis --> src_config
+  scripts_eval_kpis --> src_graph_services
+  scripts_eval_kpis --> src_graph_workflow
+  scripts_eval_retrieval --> src_config
+  scripts_eval_retrieval --> src_pipelines_index
+  scripts_eval_retrieval --> src_storage_blob
+  scripts_eval_retrieval --> src_storage_cosmos
+  scripts_eval_tokens --> scripts_generate_synthetic_data
+  scripts_eval_tokens --> src_config
+  scripts_eval_tokens --> src_graph_services
+  scripts_eval_tokens --> src_graph_workflow
+  scripts_eval_tokens --> src_optimization_token_ledger
+  scripts_eval_tokens --> src_pipelines_index
+  scripts_eval_tokens --> src_pipelines_index_embedder
+  scripts_eval_tokens --> src_pipelines_ingest
+  scripts_eval_tokens --> src_pipelines_ingest_tokens
+  scripts_generate_synthetic_data --> scripts_synthetic_content
+  scripts_generate_synthetic_data --> src_config
+  scripts_generate_synthetic_data --> src_pipelines_ingest_chunker
+  scripts_generate_synthetic_data --> src_pipelines_ingest_entity_resolver
+  scripts_generate_synthetic_data --> src_pipelines_ingest_loaders
+  scripts_generate_synthetic_data --> src_storage_blob
+  scripts_ingest --> src_config
+  scripts_ingest --> src_pipelines_index
+  scripts_ingest --> src_storage_blob
+  scripts_ingest --> src_storage_cosmos
+  src_agents_observability_agent --> src_config
+  src_agents_observability_agent --> src_pipelines_ingest_tokens
+  src_agents_observability_agent --> src_tools_phi
+  src_agents_red_team_batch --> src_graph_workflow
+  src_agents_red_team_batch --> src_tools_phi
+  src_agents_sre_agent --> src_config
+  src_agents_sre_agent --> src_graph_llm
+  src_agents_sre_agent --> src_graph_services
+  src_agents_sre_agent --> src_tools_phi
+  src_api_main --> src_agents_red_team_batch
+  src_api_main --> src_api_logging_setup
+  src_api_main --> src_api_schemas
+  src_api_main --> src_api_security
+  src_api_main --> src_config
+  src_api_main --> src_graph_demo
+  src_api_main --> src_graph_llm
+  src_api_main --> src_graph_services
+  src_api_main --> src_graph_workflow
+  src_api_security --> src_config
+  src_graph_demo --> src_config
+  src_graph_demo --> src_graph_services
+  src_graph_demo --> src_mcp_servers_telemetry_store
+  src_graph_demo --> src_pipelines_index
+  src_graph_demo --> src_pipelines_index_embedder
+  src_graph_demo --> src_storage_blob
+  src_graph_demo --> src_storage_cosmos
+  src_graph_llm --> src_config
+  src_graph_llm --> src_graph_evidence
+  src_graph_llm --> src_pipelines_ingest_entity_resolver
+  src_graph_llm --> src_tools_citation
+  src_graph_nodes --> src_graph_guard
+  src_graph_nodes --> src_graph_llm
+  src_graph_nodes --> src_graph_services
+  src_graph_nodes --> src_graph_state
+  src_graph_nodes --> src_optimization_pruning
+  src_graph_nodes --> src_optimization_token_ledger
+  src_graph_nodes --> src_pipelines_ingest_tokens
+  src_graph_nodes --> src_prompts_co_star
+  src_graph_nodes --> src_tools
+  src_graph_nodes --> src_tools_citation
+  src_graph_services --> src_agents_observability_agent
+  src_graph_services --> src_agents_sre_agent
+  src_graph_services --> src_config
+  src_graph_services --> src_graph_llm
+  src_graph_services --> src_mcp_servers_client
+  src_graph_services --> src_mcp_servers_clinical_terminology
+  src_graph_services --> src_mcp_servers_telemetry_store
+  src_graph_services --> src_optimization_semantic_cache
+  src_graph_services --> src_optimization_token_ledger
+  src_graph_services --> src_pipelines_index_embedder
+  src_graph_services --> src_pipelines_index_hybrid_retriever
+  src_graph_services --> src_pipelines_ingest_entity_resolver
+  src_graph_services --> src_storage_cache
+  src_graph_services --> src_tools_citation
+  src_graph_services --> src_tools_context
+  src_graph_state --> src_graph_guard
+  src_graph_workflow --> src_graph_demo
+  src_graph_workflow --> src_graph_nodes
+  src_graph_workflow --> src_graph_services
+  src_graph_workflow --> src_graph_state
+  src_mcp_servers_client --> src_config
+  src_mcp_servers_clinical_terminology --> src_mcp_servers_common
+  src_mcp_servers_clinical_terminology --> src_pipelines_ingest_entity_resolver
+  src_mcp_servers_cosmos_graph --> src_mcp_servers_common
+  src_mcp_servers_cosmos_graph --> src_mcp_servers_graph_query
+  src_mcp_servers_cosmos_graph --> src_pipelines_ingest_entity_resolver
+  src_mcp_servers_cosmos_graph --> src_storage_cosmos
+  src_mcp_servers_graph_query --> src_pipelines_index_graph_store
+  src_mcp_servers_graph_query --> src_storage_cosmos
+  src_mcp_servers_telemetry_store --> src_mcp_servers_common
+  src_mcp_servers_telemetry_store --> src_storage_cosmos
+  src_optimization_pruning --> src_graph_evidence
+  src_optimization_pruning --> src_pipelines_ingest_tokens
+  src_optimization_pruning --> src_tools_citation
+  src_optimization_semantic_cache --> src_config
+  src_optimization_semantic_cache --> src_pipelines_index_embedder
+  src_optimization_token_ledger --> src_graph_evidence
+  src_optimization_token_ledger --> src_pipelines_ingest_tokens
+  src_pipelines_index --> src_pipelines_index_build
+  src_pipelines_index --> src_pipelines_index_embedder
+  src_pipelines_index --> src_pipelines_index_graph_store
+  src_pipelines_index --> src_pipelines_index_hybrid_retriever
+  src_pipelines_index --> src_pipelines_index_persistence
+  src_pipelines_index --> src_pipelines_index_state
+  src_pipelines_index --> src_pipelines_index_vector_index
+  src_pipelines_index_build --> src_config
+  src_pipelines_index_build --> src_pipelines_index_community
+  src_pipelines_index_build --> src_pipelines_index_embedder
+  src_pipelines_index_build --> src_pipelines_index_graph_store
+  src_pipelines_index_build --> src_pipelines_index_state
+  src_pipelines_index_build --> src_pipelines_ingest_chunker
+  src_pipelines_index_build --> src_pipelines_ingest_entity_resolver
+  src_pipelines_index_build --> src_pipelines_ingest_loaders
+  src_pipelines_index_build --> src_pipelines_ingest_models
+  src_pipelines_index_build --> src_pipelines_ingest_triple_extractor
+  src_pipelines_index_build --> src_storage_blob
+  src_pipelines_index_community --> src_config
+  src_pipelines_index_community --> src_pipelines_index_graph_store
+  src_pipelines_index_embedder --> src_config
+  src_pipelines_index_hybrid_retriever --> src_config
+  src_pipelines_index_hybrid_retriever --> src_pipelines_index_embedder
+  src_pipelines_index_hybrid_retriever --> src_pipelines_index_state
+  src_pipelines_index_hybrid_retriever --> src_pipelines_ingest_entity_resolver
+  src_pipelines_index_hybrid_retriever --> src_pipelines_ingest_models
+  src_pipelines_index_hybrid_retriever --> src_pipelines_ingest_tokens
+  src_pipelines_index_persistence --> src_config
+  src_pipelines_index_persistence --> src_pipelines_index_community
+  src_pipelines_index_persistence --> src_pipelines_index_embedder
+  src_pipelines_index_persistence --> src_pipelines_index_graph_store
+  src_pipelines_index_persistence --> src_pipelines_index_state
+  src_pipelines_index_persistence --> src_pipelines_ingest_models
+  src_pipelines_index_persistence --> src_storage_blob
+  src_pipelines_index_persistence --> src_storage_cosmos
+  src_pipelines_index_state --> src_pipelines_index_community
+  src_pipelines_index_state --> src_pipelines_index_graph_store
+  src_pipelines_index_state --> src_pipelines_index_vector_index
+  src_pipelines_index_state --> src_pipelines_ingest_models
+  src_pipelines_index_vector_index --> src_pipelines_index_embedder
+  src_pipelines_ingest --> src_pipelines_ingest_chunker
+  src_pipelines_ingest --> src_pipelines_ingest_entity_resolver
+  src_pipelines_ingest --> src_pipelines_ingest_loaders
+  src_pipelines_ingest --> src_pipelines_ingest_models
+  src_pipelines_ingest --> src_pipelines_ingest_tokens
+  src_pipelines_ingest --> src_pipelines_ingest_triple_extractor
+  src_pipelines_ingest_chunker --> src_config
+  src_pipelines_ingest_chunker --> src_pipelines_ingest_entity_resolver
+  src_pipelines_ingest_chunker --> src_pipelines_ingest_models
+  src_pipelines_ingest_chunker --> src_pipelines_ingest_tokens
+  src_pipelines_ingest_loaders --> src_pipelines_ingest_models
+  src_pipelines_ingest_loaders --> src_storage_blob
+  src_pipelines_ingest_triple_extractor --> src_config
+  src_pipelines_ingest_triple_extractor --> src_pipelines_ingest_entity_resolver
+  src_pipelines_ingest_triple_extractor --> src_pipelines_ingest_models
+  src_prompts --> src_prompts_co_star
+  src_prompts_co_star --> src_tools_phi
+  src_storage --> src_storage_blob
+  src_storage --> src_storage_cosmos
+  src_storage_blob --> src_config
+  src_storage_cache --> src_config
+  src_storage_cosmos --> src_config
+  src_tools --> src_tools_citation
+  src_tools --> src_tools_context
+  src_tools --> src_tools_phi
+  src_tools --> src_tools_retriever_tool
+  src_tools_citation --> src_config
+  src_tools_citation --> src_pipelines_ingest_entity_resolver
+  src_tools_citation --> src_pipelines_ingest_triple_extractor
+  src_tools_citation --> src_tools_context
+  src_tools_context --> src_config
+  src_tools_context --> src_pipelines_index_hybrid_retriever
+  src_tools_context --> src_pipelines_ingest_entity_resolver
+  src_tools_phi --> src_tools_context
+  src_tools_retriever_tool --> src_pipelines_index_graph_store
+  src_tools_retriever_tool --> src_tools_context

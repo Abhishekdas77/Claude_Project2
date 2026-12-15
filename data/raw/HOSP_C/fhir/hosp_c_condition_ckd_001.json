@@ -1,0 +1,33 @@
+{
+  "clinicalStatus": {
+    "text": "active"
+  },
+  "code": {
+    "coding": [
+      {
+        "code": "N18.9",
+        "display": "Chronic kidney disease",
+        "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+    ],
+    "text": "Chronic kidney disease"
+  },
+  "id": "cond-hosp_c-ckd",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "Condition",
+  "subject": {
+    "display": "Priya Hallowell-Banerjee",
+    "reference": "Patient/pt-c-001"
+  }
+}

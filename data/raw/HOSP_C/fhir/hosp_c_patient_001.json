@@ -1,0 +1,59 @@
+{
+  "address": [
+    {
+      "city": "Faketown",
+      "line": [
+        "100 Synthetic Way"
+      ],
+      "postalCode": "00000",
+      "state": "ZZ"
+    }
+  ],
+  "birthDate": "1958-07-29",
+  "id": "pt-c-001",
+  "identifier": [
+    {
+      "type": {
+        "text": "MRN"
+      },
+      "value": "MRN-C-00915530"
+    },
+    {
+      "type": {
+        "text": "SSN"
+      },
+      "value": "000-78-1156"
+    }
+  ],
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "name": [
+    {
+      "family": "Hallowell-Banerjee",
+      "given": [
+        "Priya"
+      ]
+    }
+  ],
+  "resourceType": "Patient",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(555) 010-2290"
+    },
+    {
+      "system": "email",
+      "value": "priya.hallowell@example.test"
+    }
+  ]
+}

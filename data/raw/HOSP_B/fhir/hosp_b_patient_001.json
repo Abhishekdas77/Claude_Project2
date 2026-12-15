@@ -1,0 +1,59 @@
+{
+  "address": [
+    {
+      "city": "Faketown",
+      "line": [
+        "100 Synthetic Way"
+      ],
+      "postalCode": "00000",
+      "state": "ZZ"
+    }
+  ],
+  "birthDate": "1947-11-02",
+  "id": "pt-b-001",
+  "identifier": [
+    {
+      "type": {
+        "text": "MRN"
+      },
+      "value": "MRN-B-00771245"
+    },
+    {
+      "type": {
+        "text": "SSN"
+      },
+      "value": "000-45-9032"
+    }
+  ],
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_B",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "name": [
+    {
+      "family": "Okonkwo-Vance",
+      "given": [
+        "Dmitri"
+      ]
+    }
+  ],
+  "resourceType": "Patient",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(555) 010-7782"
+    },
+    {
+      "system": "email",
+      "value": "dmitri.okonkwo@example.test"
+    }
+  ]
+}

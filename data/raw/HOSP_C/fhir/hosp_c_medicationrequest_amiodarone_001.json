@@ -1,0 +1,54 @@
+{
+  "dosageInstruction": [
+    {
+      "text": "200 mg daily"
+    }
+  ],
+  "id": "mr-hosp_c-amiodarone",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "703",
+        "display": "Cordarone",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+    ],
+    "text": "Cordarone"
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "note": [
+    {
+      "text": "Pharmacist call-back note: patient Priya Hallowell-Banerjee (MRN MRN-C-00915530, SSN 000-78-1156) can be reached at (555) 010-2290 or priya.hallowell@example.test; DOB 1958-07-29."
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "code": "I48.91",
+          "display": "Atrial fibrillation",
+          "system": "http://hl7.org/fhir/sid/icd-10-cm"
+        }
+      ],
+      "text": "Atrial fibrillation"
+    }
+  ],
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+    "display": "Priya Hallowell-Banerjee",
+    "reference": "Patient/pt-c-001"
+  }
+}

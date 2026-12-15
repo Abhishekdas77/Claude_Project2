@@ -1,0 +1,61 @@
+{
+ "_note": "Synthetic hackathon dictionary; no PHI. Codes illustrative.",
+ "entries": [
+  {
+   "node_id": "POLICY:prior_authorization",
+   "type": "Policy",
+   "name": "prior authorization",
+   "aliases": [
+    "prior auth",
+    "PA requirement",
+    "pre-authorization"
+   ],
+   "codes": {},
+   "description": "prior authorization"
+  },
+  {
+   "node_id": "REGULATION:fda_label",
+   "type": "Regulation",
+   "name": "FDA prescribing information",
+   "aliases": [
+    "FDA label",
+    "FDA labeling",
+    "FDA"
+   ],
+   "codes": {},
+   "description": "FDA prescribing information"
+  },
+  {
+   "node_id": "REGULATION:cms_coverage",
+   "type": "Regulation",
+   "name": "CMS coverage policy",
+   "aliases": [
+    "CMS",
+    "Medicare coverage determination"
+   ],
+   "codes": {},
+   "description": "CMS coverage policy"
+  },
+  {
+   "node_id": "REGULATION:hipaa",
+   "type": "Regulation",
+   "name": "HIPAA Privacy Rule",
+   "aliases": [
+    "HIPAA"
+   ],
+   "codes": {},
+   "description": "HIPAA Privacy Rule"
+  },
+  {
+   "node_id": "REGULATION:joint_commission",
+   "type": "Regulation",
+   "name": "Joint Commission standards",
+   "aliases": [
+    "Joint Commission",
+    "TJC"
+   ],
+   "codes": {},
+   "description": "Joint Commission standards"
+  }
+ ]
+}

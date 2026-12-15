@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-graph-rag"
+version = "0.1.0"
+description = "Autonomous Healthcare Graph RAG (LangChain + LangGraph + MCP)"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain",
+  "langgraph",
+  "langchain-openai",
+  "fastapi",
+  "uvicorn",
+  "pydantic-settings",
+  "tiktoken",
+  "sentence-transformers",
+  "hnswlib",
+  "numpy",
+  "networkx",
+  "rapidfuzz",
+  "azure-storage-blob",
+  "azure-cosmos",
+  "azure-monitor-opentelemetry",
+  "redis",
+  "fakeredis",
+  "mcp",
+  "langchain-mcp-adapters",
+  "pypdf",
+  "python-docx",
+  "reportlab",
+  "pytest",
+  "pytest-asyncio",
+  "httpx",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[project.scripts]
+mcp-clinical-terminology = "src.mcp_servers.clinical_terminology:main"
+mcp-azure-cosmos-graph = "src.mcp_servers.cosmos_graph:main"
+mcp-telemetry-store = "src.mcp_servers.telemetry_store:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

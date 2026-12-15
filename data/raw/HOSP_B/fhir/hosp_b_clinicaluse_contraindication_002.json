@@ -1,0 +1,45 @@
+{
+  "contraindication": {
+    "diseaseSymptomProcedure": {
+      "concept": {
+        "coding": [
+          {
+            "code": "N18.9",
+            "display": "Chronic kidney disease",
+            "system": "http://hl7.org/fhir/sid/icd-10-cm"
+          }
+        ],
+        "text": "Chronic kidney disease"
+      }
+    }
+  },
+  "id": "cud-hosp_b-2",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_B",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "ClinicalUseDefinition",
+  "subject": [
+    {
+      "concept": {
+        "coding": [
+          {
+            "code": "5640",
+            "display": "Advil",
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+          }
+        ],
+        "text": "Advil"
+      }
+    }
+  ],
+  "type": "contraindication"
+}

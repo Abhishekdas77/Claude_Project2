@@ -1,0 +1,54 @@
+{
+  "dosageInstruction": [
+    {
+      "text": "INR-guided daily dose"
+    }
+  ],
+  "id": "mr-hosp_b-warfarin",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "11289",
+        "display": "Coumadin",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+    ],
+    "text": "Coumadin"
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_B",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "note": [
+    {
+      "text": "Pharmacist call-back note: patient Dmitri Okonkwo-Vance (MRN MRN-B-00771245, SSN 000-45-9032) can be reached at (555) 010-7782 or dmitri.okonkwo@example.test; DOB 1947-11-02."
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "code": "I48.91",
+          "display": "Atrial fibrillation",
+          "system": "http://hl7.org/fhir/sid/icd-10-cm"
+        }
+      ],
+      "text": "Atrial fibrillation"
+    }
+  ],
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+    "display": "Dmitri Okonkwo-Vance",
+    "reference": "Patient/pt-b-001"
+  }
+}

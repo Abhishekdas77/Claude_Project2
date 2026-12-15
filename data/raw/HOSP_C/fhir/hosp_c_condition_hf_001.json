@@ -1,0 +1,33 @@
+{
+  "clinicalStatus": {
+    "text": "active"
+  },
+  "code": {
+    "coding": [
+      {
+        "code": "I50.9",
+        "display": "Heart failure",
+        "system": "http://hl7.org/fhir/sid/icd-10-cm"
+      }
+    ],
+    "text": "Heart failure"
+  },
+  "id": "cond-hosp_c-hf",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "Condition",
+  "subject": {
+    "display": "Priya Hallowell-Banerjee",
+    "reference": "Patient/pt-c-001"
+  }
+}

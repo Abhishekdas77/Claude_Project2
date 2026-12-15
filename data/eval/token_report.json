@@ -1,0 +1,299 @@
+{
+  "embedding": "hash",
+  "target_pct": 40.0,
+  "default": {
+    "config": {
+      "top_k_edges": 15,
+      "max_context_chunks": 4,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2
+    },
+    "cold": {
+      "queries": 34,
+      "excluded_no_llm_call": 6,
+      "prompt_reduction_pct": -35.16,
+      "mean_per_query_pct": -38.97,
+      "rolling_avg_pct": -38.97,
+      "baseline_tokens": 35797,
+      "optimized_tokens": 48384,
+      "cache_hits": 0,
+      "context_only_reduction_pct": -36.77,
+      "gold_chunk_recall_in_prompt": 0.8235,
+      "verified_rate": 0.9412
+    },
+    "warm": {
+      "queries": 34,
+      "excluded_no_llm_call": 6,
+      "prompt_reduction_pct": 77.8,
+      "mean_per_query_pct": 74.44,
+      "rolling_avg_pct": 74.44,
+      "baseline_tokens": 35797,
+      "optimized_tokens": 7947,
+      "cache_hits": 32,
+      "context_only_reduction_pct": -100.86,
+      "gold_chunk_recall_in_prompt": 0.8235,
+      "verified_rate": 0.9412
+    },
+    "cache": {
+      "HOSP_A": {
+        "tenant_id": "HOSP_A",
+        "hits": 10,
+        "misses": 16,
+        "lookups": 26,
+        "hit_rate": 0.3846,
+        "entries": 10
+      },
+      "HOSP_B": {
+        "tenant_id": "HOSP_B",
+        "hits": 11,
+        "misses": 13,
+        "lookups": 24,
+        "hit_rate": 0.4583,
+        "entries": 11
+      },
+      "HOSP_C": {
+        "tenant_id": "HOSP_C",
+        "hits": 11,
+        "misses": 19,
+        "lookups": 30,
+        "hit_rate": 0.3667,
+        "entries": 11
+      }
+    },
+    "naive_gold_chunk_recall": 0.7875
+  },
+  "grid": [
+    {
+      "top_k_edges": 3,
+      "max_context_chunks": 0,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 46.04,
+      "cold_gold_chunk_recall_in_prompt": 0.0,
+      "cold_verified_rate": 1.0
+    },
+    {
+      "top_k_edges": 3,
+      "max_context_chunks": 1,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 28.67,
+      "cold_gold_chunk_recall_in_prompt": 0.3186,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 3,
+      "max_context_chunks": 2,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 19.69,
+      "cold_gold_chunk_recall_in_prompt": 0.4755,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 3,
+      "max_context_chunks": 3,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 12.5,
+      "cold_gold_chunk_recall_in_prompt": 0.5441,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 3,
+      "max_context_chunks": 4,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 5.99,
+      "cold_gold_chunk_recall_in_prompt": 0.5539,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 5,
+      "max_context_chunks": 0,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 39.81,
+      "cold_gold_chunk_recall_in_prompt": 0.0,
+      "cold_verified_rate": 1.0
+    },
+    {
+      "top_k_edges": 5,
+      "max_context_chunks": 1,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 13.33,
+      "cold_gold_chunk_recall_in_prompt": 0.3824,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 5,
+      "max_context_chunks": 2,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 2.09,
+      "cold_gold_chunk_recall_in_prompt": 0.5539,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 5,
+      "max_context_chunks": 3,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -7.13,
+      "cold_gold_chunk_recall_in_prompt": 0.7157,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 5,
+      "max_context_chunks": 4,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -15.32,
+      "cold_gold_chunk_recall_in_prompt": 0.7598,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 8,
+      "max_context_chunks": 0,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 31.27,
+      "cold_gold_chunk_recall_in_prompt": 0.0,
+      "cold_verified_rate": 1.0
+    },
+    {
+      "top_k_edges": 8,
+      "max_context_chunks": 1,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 1.89,
+      "cold_gold_chunk_recall_in_prompt": 0.3922,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 8,
+      "max_context_chunks": 2,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -9.31,
+      "cold_gold_chunk_recall_in_prompt": 0.6618,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 8,
+      "max_context_chunks": 3,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -19.23,
+      "cold_gold_chunk_recall_in_prompt": 0.701,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 8,
+      "max_context_chunks": 4,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -29.24,
+      "cold_gold_chunk_recall_in_prompt": 0.7892,
+      "cold_verified_rate": 0.8824
+    },
+    {
+      "top_k_edges": 15,
+      "max_context_chunks": 0,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": 17.61,
+      "cold_gold_chunk_recall_in_prompt": 0.0,
+      "cold_verified_rate": 1.0
+    },
+    {
+      "top_k_edges": 15,
+      "max_context_chunks": 1,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -5.37,
+      "cold_gold_chunk_recall_in_prompt": 0.402,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 15,
+      "max_context_chunks": 2,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -16.02,
+      "cold_gold_chunk_recall_in_prompt": 0.6569,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 15,
+      "max_context_chunks": 3,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -25.77,
+      "cold_gold_chunk_recall_in_prompt": 0.7304,
+      "cold_verified_rate": 0.9412
+    },
+    {
+      "top_k_edges": 15,
+      "max_context_chunks": 4,
+      "context_token_budget": 1500,
+      "naive_baseline_chunks": 5,
+      "cache_threshold": 0.94,
+      "max_hops": 2,
+      "cold_prompt_reduction_pct": -35.16,
+      "cold_gold_chunk_recall_in_prompt": 0.8235,
+      "cold_verified_rate": 0.9412
+    }
+  ],
+  "recommended": {
+    "top_k_edges": 15,
+    "max_context_chunks": 4,
+    "context_token_budget": 1500,
+    "naive_baseline_chunks": 5,
+    "cache_threshold": 0.94,
+    "max_hops": 2,
+    "guard_satisfied": true
+  },
+  "target_met_cold_default": false
+}

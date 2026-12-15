@@ -1,0 +1,47 @@
+{
+  "dosageInstruction": [
+    {
+      "text": "150 mg once"
+    }
+  ],
+  "id": "mr-hosp_a-fluconazole",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "4450",
+        "display": "Diflucan",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+    ],
+    "text": "Diflucan"
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_A",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "note": [
+    {
+      "text": "Pharmacist call-back note: patient Maria Quillfeather (MRN MRN-A-00482913, SSN 000-12-4821) can be reached at (555) 010-4417 or maria.quillfeather@example.test; DOB 1951-03-14."
+    }
+  ],
+  "reasonCode": [
+    {
+      "text": "oropharyngeal candidiasis"
+    }
+  ],
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+    "display": "Maria Quillfeather",
+    "reference": "Patient/pt-a-001"
+  }
+}

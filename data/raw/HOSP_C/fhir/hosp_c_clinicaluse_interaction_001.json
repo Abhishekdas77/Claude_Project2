@@ -1,0 +1,54 @@
+{
+  "id": "cud-hosp_c-1",
+  "interaction": {
+    "effect": {
+      "concept": {
+        "text": "Increased rivaroxaban exposure"
+      }
+    },
+    "interactant": [
+      {
+        "item": {
+          "concept": {
+            "coding": [
+              {
+                "code": "1114195",
+                "display": "Xarelto",
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+              }
+            ],
+            "text": "Xarelto"
+          }
+        }
+      }
+    ]
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "ClinicalUseDefinition",
+  "subject": [
+    {
+      "concept": {
+        "coding": [
+          {
+            "code": "703",
+            "display": "Cordarone",
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+          }
+        ],
+        "text": "Cordarone"
+      }
+    }
+  ],
+  "type": "interaction"
+}

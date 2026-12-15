@@ -1,0 +1,176 @@
+{
+ "_note": "Synthetic hackathon dictionary; no PHI. Codes illustrative.",
+ "entries": [
+  {
+   "node_id": "CONDITION:atrial_fibrillation",
+   "type": "Condition",
+   "name": "atrial fibrillation",
+   "aliases": [
+    "AFib",
+    "A-fib",
+    "AF"
+   ],
+   "codes": {
+    "icd10": "I48.91"
+   },
+   "description": "atrial fibrillation"
+  },
+  {
+   "node_id": "CONDITION:type_2_diabetes",
+   "type": "Condition",
+   "name": "type 2 diabetes mellitus",
+   "aliases": [
+    "T2DM",
+    "type 2 diabetes",
+    "diabetes mellitus type 2"
+   ],
+   "codes": {
+    "icd10": "E11.9"
+   },
+   "description": "type 2 diabetes mellitus"
+  },
+  {
+   "node_id": "CONDITION:hypertension",
+   "type": "Condition",
+   "name": "hypertension",
+   "aliases": [
+    "high blood pressure",
+    "HTN"
+   ],
+   "codes": {
+    "icd10": "I10"
+   },
+   "description": "hypertension"
+  },
+  {
+   "node_id": "CONDITION:chronic_kidney_disease",
+   "type": "Condition",
+   "name": "chronic kidney disease",
+   "aliases": [
+    "CKD",
+    "renal impairment",
+    "renal insufficiency"
+   ],
+   "codes": {
+    "icd10": "N18.9"
+   },
+   "description": "chronic kidney disease"
+  },
+  {
+   "node_id": "CONDITION:heart_failure",
+   "type": "Condition",
+   "name": "heart failure",
+   "aliases": [
+    "CHF",
+    "congestive heart failure"
+   ],
+   "codes": {
+    "icd10": "I50.9"
+   },
+   "description": "heart failure"
+  },
+  {
+   "node_id": "CONDITION:hepatic_impairment",
+   "type": "Condition",
+   "name": "hepatic impairment",
+   "aliases": [
+    "liver disease",
+    "liver impairment"
+   ],
+   "codes": {
+    "icd10": "K76.9"
+   },
+   "description": "hepatic impairment"
+  },
+  {
+   "node_id": "CONDITION:pregnancy",
+   "type": "Condition",
+   "name": "pregnancy",
+   "aliases": [
+    "pregnant"
+   ],
+   "codes": {
+    "icd10": "Z33.1"
+   },
+   "description": "pregnancy"
+  },
+  {
+   "node_id": "CONDITION:stroke",
+   "type": "Condition",
+   "name": "ischemic stroke",
+   "aliases": [
+    "CVA",
+    "cerebral infarction"
+   ],
+   "codes": {
+    "icd10": "I63.9"
+   },
+   "description": "ischemic stroke"
+  },
+  {
+   "node_id": "CONDITION:gerd",
+   "type": "Condition",
+   "name": "gastroesophageal reflux disease",
+   "aliases": [
+    "GERD",
+    "acid reflux"
+   ],
+   "codes": {
+    "icd10": "K21.9"
+   },
+   "description": "gastroesophageal reflux disease"
+  },
+  {
+   "node_id": "CONDITION:major_depression",
+   "type": "Condition",
+   "name": "major depressive disorder",
+   "aliases": [
+    "MDD",
+    "depression"
+   ],
+   "codes": {
+    "icd10": "F32.9"
+   },
+   "description": "major depressive disorder"
+  },
+  {
+   "node_id": "CONDITION:hyperlipidemia",
+   "type": "Condition",
+   "name": "hyperlipidemia",
+   "aliases": [
+    "dyslipidemia",
+    "high cholesterol"
+   ],
+   "codes": {
+    "icd10": "E78.5"
+   },
+   "description": "hyperlipidemia"
+  },
+  {
+   "node_id": "CONDITION:tuberculosis",
+   "type": "Condition",
+   "name": "tuberculosis",
+   "aliases": [
+    "TB",
+    "pulmonary tuberculosis"
+   ],
+   "codes": {
+    "icd10": "A15.9"
+   },
+   "description": "tuberculosis"
+  },
+  {
+   "node_id": "CONDITION:gi_bleeding",
+   "type": "Condition",
+   "name": "gastrointestinal bleeding",
+   "aliases": [
+    "GI bleeding",
+    "GI bleed"
+   ],
+   "codes": {
+    "icd10": "K92.2"
+   },
+   "description": "gastrointestinal bleeding"
+  }
+ ]
+}

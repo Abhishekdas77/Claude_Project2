@@ -1,0 +1,59 @@
+{
+  "address": [
+    {
+      "city": "Faketown",
+      "line": [
+        "100 Synthetic Way"
+      ],
+      "postalCode": "00000",
+      "state": "ZZ"
+    }
+  ],
+  "birthDate": "1951-03-14",
+  "id": "pt-a-001",
+  "identifier": [
+    {
+      "type": {
+        "text": "MRN"
+      },
+      "value": "MRN-A-00482913"
+    },
+    {
+      "type": {
+        "text": "SSN"
+      },
+      "value": "000-12-4821"
+    }
+  ],
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_A",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "name": [
+    {
+      "family": "Quillfeather",
+      "given": [
+        "Maria"
+      ]
+    }
+  ],
+  "resourceType": "Patient",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "(555) 010-4417"
+    },
+    {
+      "system": "email",
+      "value": "maria.quillfeather@example.test"
+    }
+  ]
+}

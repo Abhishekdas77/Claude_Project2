@@ -1,0 +1,39 @@
+{
+  "beneficiary": {
+    "display": "Maria Quillfeather",
+    "reference": "Patient/pt-a-001"
+  },
+  "class": [
+    {
+      "name": "Rx",
+      "type": {
+        "text": "plan"
+      },
+      "value": "Gold Rx Tier 3 - PA-101"
+    }
+  ],
+  "id": "cov-hosp_a-001",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_A",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "display": "Synthetic Health Plan A"
+    }
+  ],
+  "resourceType": "Coverage",
+  "status": "active",
+  "subscriberId": "SUB-A-7741920",
+  "type": {
+    "text": "Prescription drug plan"
+  }
+}

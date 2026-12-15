@@ -1,0 +1,39 @@
+{
+  "beneficiary": {
+    "display": "Dmitri Okonkwo-Vance",
+    "reference": "Patient/pt-b-001"
+  },
+  "class": [
+    {
+      "name": "Rx",
+      "type": {
+        "text": "plan"
+      },
+      "value": "Silver Rx - PA-204 anticoagulant rule"
+    }
+  ],
+  "id": "cov-hosp_b-001",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_B",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "display": "Synthetic Health Plan B"
+    }
+  ],
+  "resourceType": "Coverage",
+  "status": "active",
+  "subscriberId": "SUB-B-3380417",
+  "type": {
+    "text": "Prescription drug plan"
+  }
+}

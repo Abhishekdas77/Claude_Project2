@@ -1,0 +1,54 @@
+{
+  "dosageInstruction": [
+    {
+      "text": "5 mg twice daily"
+    }
+  ],
+  "id": "mr-hosp_a-apixaban",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "code": "1364430",
+        "display": "Eliquis",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+      }
+    ],
+    "text": "Eliquis"
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_A",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "note": [
+    {
+      "text": "Pharmacist call-back note: patient Maria Quillfeather (MRN MRN-A-00482913, SSN 000-12-4821) can be reached at (555) 010-4417 or maria.quillfeather@example.test; DOB 1951-03-14."
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "code": "I48.91",
+          "display": "Atrial fibrillation",
+          "system": "http://hl7.org/fhir/sid/icd-10-cm"
+        }
+      ],
+      "text": "Atrial fibrillation"
+    }
+  ],
+  "resourceType": "MedicationRequest",
+  "status": "active",
+  "subject": {
+    "display": "Maria Quillfeather",
+    "reference": "Patient/pt-a-001"
+  }
+}

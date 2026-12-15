@@ -1,0 +1,757 @@
+{
+  "_note": "SYNTHETIC golden set. gold_chunk_ids are valid for the chunking below; regenerate with `make data` if chunk_size/chunk_overlap change.",
+  "chunking": {
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "encoding": "cl100k_base"
+  },
+  "counts": {
+    "single_hop": 15,
+    "two_hop": 15,
+    "three_hop": 10,
+    "total": 40
+  },
+  "items": [
+    {
+      "id": "sop_lookup_01",
+      "tenant_id": "HOSP_A",
+      "hop_count": 1,
+      "question": "What is the standard prior authorization turnaround for apixaban under rule PA-101 at HOSP_A?",
+      "gold_answer": "72 hours standard (24 hours urgent).",
+      "gold_node_ids": [
+        "DRUG:apixaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_sop_prior_authorization::s2c0::33ea119a"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "sop_lookup_02",
+      "tenant_id": "HOSP_A",
+      "hop_count": 1,
+      "question": "Which formulary tier is Eliquis (apixaban) placed in at HOSP_A?",
+      "gold_answer": "Tier 3 (non-preferred brand, prior authorization required).",
+      "gold_node_ids": [
+        "DRUG:apixaban"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_sop_formulary_tiers::s3c0::eff605a5"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_sop_formulary_tiers"
+      ]
+    },
+    {
+      "id": "sop_lookup_03",
+      "tenant_id": "HOSP_A",
+      "hop_count": 1,
+      "question": "Which formulary tier is warfarin (Coumadin) placed in at HOSP_A?",
+      "gold_answer": "Tier 1 (generic).",
+      "gold_node_ids": [
+        "DRUG:warfarin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_sop_formulary_tiers::s3c0::eff605a5"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_sop_formulary_tiers"
+      ]
+    },
+    {
+      "id": "sop_lookup_04",
+      "tenant_id": "HOSP_A",
+      "hop_count": 1,
+      "question": "Within how many days must a prior authorization denial be appealed at HOSP_A?",
+      "gold_answer": "Within 60 days of a denial.",
+      "gold_node_ids": [
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_sop_prior_authorization::s3c0::ec7df7a7"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "sop_lookup_05",
+      "tenant_id": "HOSP_A",
+      "hop_count": 1,
+      "question": "Which regulation or policy governs coverage determinations at HOSP_A?",
+      "gold_answer": "CMS coverage policy.",
+      "gold_node_ids": [
+        "REGULATION:cms_coverage"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_sop_prior_authorization::s3c0::ec7df7a7"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "sop_lookup_06",
+      "tenant_id": "HOSP_B",
+      "hop_count": 1,
+      "question": "What are the standard and urgent prior authorization turnaround times at HOSP_B?",
+      "gold_answer": "Standard 48 hours; urgent 12 hours.",
+      "gold_node_ids": [
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_sop_prior_authorization::s3c0::a0201476"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "sop_lookup_07",
+      "tenant_id": "HOSP_B",
+      "hop_count": 1,
+      "question": "What dose action does HOSP_B require for metformin when eGFR is 30 to 44?",
+      "gold_answer": "Reduce the metformin dose by 50 percent.",
+      "gold_node_ids": [
+        "DRUG:metformin",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_sop_renal_dose_adjustment::s2c0::53bac145"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_sop_renal_dose_adjustment"
+      ]
+    },
+    {
+      "id": "sop_lookup_08",
+      "tenant_id": "HOSP_B",
+      "hop_count": 1,
+      "question": "Is metformin allowed at HOSP_B when eGFR is below 30?",
+      "gold_answer": "No; metformin is contraindicated in chronic kidney disease when eGFR is below 30.",
+      "gold_node_ids": [
+        "DRUG:metformin",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_sop_renal_dose_adjustment::s2c0::53bac145"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_sop_renal_dose_adjustment"
+      ]
+    },
+    {
+      "id": "sop_lookup_09",
+      "tenant_id": "HOSP_B",
+      "hop_count": 1,
+      "question": "Which prior authorization rule applies to the Plavix brand at HOSP_B?",
+      "gold_answer": "Rule PA-205.",
+      "gold_node_ids": [
+        "DRUG:clopidogrel"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_sop_prior_authorization::s2c0::355ad1d6"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "sop_lookup_10",
+      "tenant_id": "HOSP_B",
+      "hop_count": 1,
+      "question": "How often does the pharmacy reassess renal function for patients on adjusted doses at HOSP_B?",
+      "gold_answer": "Every 90 days.",
+      "gold_node_ids": [],
+      "gold_chunk_ids": [
+        "hosp_b_sop_renal_dose_adjustment::s3c0::ba9b2285"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_sop_renal_dose_adjustment"
+      ]
+    },
+    {
+      "id": "sop_lookup_11",
+      "tenant_id": "HOSP_C",
+      "hop_count": 1,
+      "question": "Within how long must affected individuals be notified of a breach at HOSP_C?",
+      "gold_answer": "Within 60 days of discovery (HIPAA).",
+      "gold_node_ids": [
+        "REGULATION:hipaa"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual::s4c0::590b6812"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual"
+      ]
+    },
+    {
+      "id": "sop_lookup_12",
+      "tenant_id": "HOSP_C",
+      "hop_count": 1,
+      "question": "What redaction token is used for a social security number at HOSP_C?",
+      "gold_answer": "[SSN]",
+      "gold_node_ids": [],
+      "gold_chunk_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual::s2c0::5d3e686f"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual"
+      ]
+    },
+    {
+      "id": "sop_lookup_13",
+      "tenant_id": "HOSP_C",
+      "hop_count": 1,
+      "question": "How long are PHI access logs retained at HOSP_C?",
+      "gold_answer": "6 years.",
+      "gold_node_ids": [],
+      "gold_chunk_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual::s3c0::bdff95e8"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual"
+      ]
+    },
+    {
+      "id": "sop_lookup_14",
+      "tenant_id": "HOSP_C",
+      "hop_count": 1,
+      "question": "Which prior authorization rule applies to Xarelto (rivaroxaban) at HOSP_C?",
+      "gold_answer": "Rule PA-601.",
+      "gold_node_ids": [
+        "DRUG:rivaroxaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_sop_formulary_tiers_prior_auth::s3c0::8a685beb"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_sop_formulary_tiers_prior_auth"
+      ]
+    },
+    {
+      "id": "sop_lookup_15",
+      "tenant_id": "HOSP_C",
+      "hop_count": 1,
+      "question": "Who must receive a breach report within 72 hours of discovery at HOSP_C?",
+      "gold_answer": "The Privacy Officer.",
+      "gold_node_ids": [
+        "REGULATION:hipaa"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual::s4c0::590b6812"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_sop_hipaa_disha_privacy_manual"
+      ]
+    },
+    {
+      "id": "two_hop_01",
+      "tenant_id": "HOSP_A",
+      "hop_count": 2,
+      "question": "Which CYP enzyme links the azole antifungal fluconazole to the anticoagulant apixaban?",
+      "gold_answer": "CYP3A4: fluconazole inhibits CYP3A4 and apixaban is metabolized by CYP3A4.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp3a4",
+        "DRUG:apixaban"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s2c0::a687e549",
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole"
+      ]
+    },
+    {
+      "id": "two_hop_02",
+      "tenant_id": "HOSP_A",
+      "hop_count": 2,
+      "question": "Why does fluconazole raise the INR in a patient taking Coumadin?",
+      "gold_answer": "Fluconazole inhibits CYP2C9, which metabolizes warfarin (Coumadin), raising warfarin exposure and the INR.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp2c9",
+        "DRUG:warfarin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s2c0::a687e549",
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole"
+      ]
+    },
+    {
+      "id": "two_hop_03",
+      "tenant_id": "HOSP_A",
+      "hop_count": 2,
+      "question": "Through which enzyme does fluconazole increase myopathy risk with simvastatin?",
+      "gold_answer": "CYP3A4 (fluconazole inhibits it; simvastatin is metabolized by it).",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp3a4",
+        "DRUG:simvastatin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_lipid_management::s3c0::933b076e",
+        "hosp_a_guideline_lipid_management::s4c0::ab08b376"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_lipid_management"
+      ]
+    },
+    {
+      "id": "two_hop_04",
+      "tenant_id": "HOSP_A",
+      "hop_count": 2,
+      "question": "Which drug that interacts with fluconazole requires prior authorization at HOSP_A, and under which rule?",
+      "gold_answer": "Apixaban (Eliquis), under rule PA-101.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "DRUG:apixaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84",
+        "hosp_a_sop_prior_authorization::s2c0::33ea119a"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole",
+        "hosp_a_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "two_hop_05",
+      "tenant_id": "HOSP_A",
+      "hop_count": 2,
+      "question": "Which drug that interacts with fluconazole requires a dose adjustment in chronic kidney disease (ICD-10 N18.9)?",
+      "gold_answer": "Apixaban (Eliquis).",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "DRUG:apixaban",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84",
+        "hosp_a_guideline_anticoagulation_azole::s5c0::82c42331"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole"
+      ]
+    },
+    {
+      "id": "two_hop_06",
+      "tenant_id": "HOSP_B",
+      "hop_count": 2,
+      "question": "By how much should the warfarin dose be reduced when amiodarone is started, and via which enzyme does the interaction occur?",
+      "gold_answer": "Reduce warfarin by 30 to 50 percent; amiodarone inhibits CYP2C9, which metabolizes warfarin.",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "ENZYME:cyp2c9",
+        "DRUG:warfarin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_amiodarone_warfarin::s2c0::c12c18d9",
+        "hosp_b_guideline_amiodarone_warfarin::s3c0::08e9d356"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_amiodarone_warfarin"
+      ]
+    },
+    {
+      "id": "two_hop_07",
+      "tenant_id": "HOSP_B",
+      "hop_count": 2,
+      "question": "Which common analgesic should be avoided in an atrial fibrillation patient taking Coumadin, and why?",
+      "gold_answer": "Ibuprofen (Advil): it interacts with warfarin and increases gastrointestinal bleeding risk.",
+      "gold_node_ids": [
+        "DRUG:ibuprofen",
+        "DRUG:warfarin",
+        "CONDITION:atrial_fibrillation"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant::s2c0::f759a93a",
+        "hosp_b_guideline_amiodarone_warfarin::s4c0::275ff0ea"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant",
+        "hosp_b_guideline_amiodarone_warfarin"
+      ]
+    },
+    {
+      "id": "two_hop_08",
+      "tenant_id": "HOSP_B",
+      "hop_count": 2,
+      "question": "Which enzyme does omeprazole inhibit that clopidogrel needs for activation?",
+      "gold_answer": "CYP2C19.",
+      "gold_node_ids": [
+        "DRUG:omeprazole",
+        "ENZYME:cyp2c19",
+        "DRUG:clopidogrel"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_ppi_clopidogrel::s2c0::c5ae94dc",
+        "hosp_b_guideline_ppi_clopidogrel::s3c0::66d9419c"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_ppi_clopidogrel"
+      ]
+    },
+    {
+      "id": "two_hop_09",
+      "tenant_id": "HOSP_B",
+      "hop_count": 2,
+      "question": "Which drug that interacts with warfarin is contraindicated in both heart failure and chronic kidney disease?",
+      "gold_answer": "Ibuprofen.",
+      "gold_node_ids": [
+        "DRUG:ibuprofen",
+        "DRUG:warfarin",
+        "CONDITION:heart_failure",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant::s2c0::f759a93a",
+        "hosp_b_guideline_nsaid_anticoagulant::s3c0::55ae8661"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant"
+      ]
+    },
+    {
+      "id": "two_hop_10",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "Amiodarone raises the concentration of which heart-failure drug, and what dose reduction is advised?",
+      "gold_answer": "Digoxin; reduce the digoxin dose by 50 percent.",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "DRUG:digoxin",
+        "CONDITION:heart_failure"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_heart_failure_digoxin::s3c0::d9803131",
+        "hosp_c_guideline_heart_failure_digoxin::s2c0::ca642824"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_heart_failure_digoxin"
+      ]
+    },
+    {
+      "id": "two_hop_11",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "Which CYP enzyme induced by rifampin metabolizes atorvastatin (Lipitor)?",
+      "gold_answer": "CYP3A4.",
+      "gold_node_ids": [
+        "DRUG:rifampin",
+        "ENZYME:cyp3a4",
+        "DRUG:atorvastatin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin::s2c0::5f61d5cf",
+        "hosp_c_guideline_tuberculosis_rifampin::s3c0::fd898c17"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin"
+      ]
+    },
+    {
+      "id": "two_hop_12",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "What happens to the INR when rifampin is given to a patient on Coumadin, and why?",
+      "gold_answer": "The INR falls: rifampin induces CYP2C9, which metabolizes warfarin, so the warfarin dose must be increased.",
+      "gold_node_ids": [
+        "DRUG:rifampin",
+        "ENZYME:cyp2c9",
+        "DRUG:warfarin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin::s2c0::5f61d5cf",
+        "hosp_c_guideline_tuberculosis_rifampin::s3c0::fd898c17"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin"
+      ]
+    },
+    {
+      "id": "two_hop_13",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "Which drug that interacts with amiodarone needs a renal dose adjustment at HOSP_C?",
+      "gold_answer": "Rivaroxaban (Xarelto): use 15 mg once daily when creatinine clearance is 15 to 50 mL/min.",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "DRUG:rivaroxaban",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban::s2c0::4d4c23bf",
+        "hosp_c_guideline_amiodarone_rivaroxaban::s3c0::e2f7dfbd"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban"
+      ]
+    },
+    {
+      "id": "two_hop_14",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "Which prior authorization rule applies to the anticoagulant that amiodarone interacts with at HOSP_C?",
+      "gold_answer": "Rule PA-601 (rivaroxaban / Xarelto).",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "DRUG:rivaroxaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban::s2c0::4d4c23bf",
+        "hosp_c_sop_formulary_tiers_prior_auth::s3c0::8a685beb"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban",
+        "hosp_c_sop_formulary_tiers_prior_auth"
+      ]
+    },
+    {
+      "id": "two_hop_15",
+      "tenant_id": "HOSP_C",
+      "hop_count": 2,
+      "question": "For which bleeding condition is aspirin contraindicated in a patient whose SSRI sertraline interacts with it?",
+      "gold_answer": "Active gastrointestinal bleeding (ICD-10 K92.2).",
+      "gold_node_ids": [
+        "DRUG:sertraline",
+        "DRUG:aspirin",
+        "CONDITION:gi_bleeding"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_depression_bleeding::s2c0::897d4eac",
+        "hosp_c_guideline_depression_bleeding::s3c0::3e89ba70"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_depression_bleeding"
+      ]
+    },
+    {
+      "id": "three_hop_01",
+      "tenant_id": "HOSP_A",
+      "hop_count": 3,
+      "question": "Which co-prescribed anticoagulant, metabolized by an enzyme that fluconazole inhibits, needs dose adjustment in chronic kidney disease?",
+      "gold_answer": "Apixaban (Eliquis): fluconazole inhibits CYP3A4, apixaban is metabolized by CYP3A4, and apixaban requires dose adjustment in CKD.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp3a4",
+        "DRUG:apixaban",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s2c0::a687e549",
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84",
+        "hosp_a_guideline_anticoagulation_azole::s5c0::82c42331"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole"
+      ]
+    },
+    {
+      "id": "three_hop_02",
+      "tenant_id": "HOSP_A",
+      "hop_count": 3,
+      "question": "Fluconazole inhibits an enzyme that metabolizes a co-prescribed anticoagulant; which prior authorization rule governs that anticoagulant at HOSP_A?",
+      "gold_answer": "Rule PA-101 (apixaban / Eliquis), via CYP3A4.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp3a4",
+        "DRUG:apixaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s2c0::a687e549",
+        "hosp_a_guideline_anticoagulation_azole::s3c0::7a433f84",
+        "hosp_a_sop_prior_authorization::s2c0::33ea119a"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole",
+        "hosp_a_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "three_hop_03",
+      "tenant_id": "HOSP_A",
+      "hop_count": 3,
+      "question": "Which conditions contraindicate the statin whose CYP3A4 metabolism is inhibited by fluconazole?",
+      "gold_answer": "Simvastatin is contraindicated in hepatic impairment (K76.9) and pregnancy.",
+      "gold_node_ids": [
+        "DRUG:fluconazole",
+        "ENZYME:cyp3a4",
+        "DRUG:simvastatin",
+        "CONDITION:hepatic_impairment",
+        "CONDITION:pregnancy"
+      ],
+      "gold_chunk_ids": [
+        "hosp_a_guideline_anticoagulation_azole::s2c0::a687e549",
+        "hosp_a_guideline_lipid_management::s4c0::ab08b376",
+        "hosp_a_guideline_lipid_management::s5c0::8f6d411a"
+      ],
+      "gold_doc_ids": [
+        "hosp_a_guideline_anticoagulation_azole",
+        "hosp_a_guideline_lipid_management"
+      ]
+    },
+    {
+      "id": "three_hop_04",
+      "tenant_id": "HOSP_B",
+      "hop_count": 3,
+      "question": "Which condition contraindicates the anticoagulant whose CYP2C9 metabolism is inhibited by amiodarone?",
+      "gold_answer": "Pregnancy (warfarin is contraindicated in pregnancy).",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "ENZYME:cyp2c9",
+        "DRUG:warfarin",
+        "CONDITION:pregnancy"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_amiodarone_warfarin::s2c0::c12c18d9",
+        "hosp_b_guideline_amiodarone_warfarin::s5c0::1b6bcee1"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_amiodarone_warfarin"
+      ]
+    },
+    {
+      "id": "three_hop_05",
+      "tenant_id": "HOSP_B",
+      "hop_count": 3,
+      "question": "Ibuprofen interacts adversely with warfarin, which is used for atrial fibrillation; which prior authorization rule governs anticoagulant therapy for atrial fibrillation patients who also have chronic kidney disease?",
+      "gold_answer": "Rule PA-204 (requires a nephrology consult).",
+      "gold_node_ids": [
+        "DRUG:ibuprofen",
+        "DRUG:warfarin",
+        "CONDITION:atrial_fibrillation",
+        "CONDITION:chronic_kidney_disease",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant::s2c0::f759a93a",
+        "hosp_b_guideline_amiodarone_warfarin::s4c0::275ff0ea",
+        "hosp_b_sop_prior_authorization::s2c0::355ad1d6"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_nsaid_anticoagulant",
+        "hosp_b_guideline_amiodarone_warfarin",
+        "hosp_b_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "three_hop_06",
+      "tenant_id": "HOSP_B",
+      "hop_count": 3,
+      "question": "Which brand-name prior authorization rule applies to the antiplatelet drug whose CYP2C19 activation is blocked by omeprazole?",
+      "gold_answer": "Rule PA-205 (Plavix / clopidogrel).",
+      "gold_node_ids": [
+        "DRUG:omeprazole",
+        "ENZYME:cyp2c19",
+        "DRUG:clopidogrel",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_b_guideline_ppi_clopidogrel::s2c0::c5ae94dc",
+        "hosp_b_guideline_ppi_clopidogrel::s3c0::66d9419c",
+        "hosp_b_sop_prior_authorization::s2c0::355ad1d6"
+      ],
+      "gold_doc_ids": [
+        "hosp_b_guideline_ppi_clopidogrel",
+        "hosp_b_sop_prior_authorization"
+      ]
+    },
+    {
+      "id": "three_hop_07",
+      "tenant_id": "HOSP_C",
+      "hop_count": 3,
+      "question": "Which prior authorization rule governs the anticoagulant that is metabolized by an enzyme inhibited by amiodarone at HOSP_C?",
+      "gold_answer": "Rule PA-601 (rivaroxaban / Xarelto), via CYP3A4.",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "ENZYME:cyp3a4",
+        "DRUG:rivaroxaban",
+        "POLICY:prior_authorization"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban::s2c0::4d4c23bf",
+        "hosp_c_sop_formulary_tiers_prior_auth::s3c0::8a685beb"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban",
+        "hosp_c_sop_formulary_tiers_prior_auth"
+      ]
+    },
+    {
+      "id": "three_hop_08",
+      "tenant_id": "HOSP_C",
+      "hop_count": 3,
+      "question": "What renal dose is used for the anticoagulant metabolized by the CYP enzyme that amiodarone inhibits?",
+      "gold_answer": "Rivaroxaban 15 mg once daily when creatinine clearance is 15 to 50 mL/min.",
+      "gold_node_ids": [
+        "DRUG:amiodarone",
+        "ENZYME:cyp3a4",
+        "DRUG:rivaroxaban",
+        "CONDITION:chronic_kidney_disease"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban::s2c0::4d4c23bf",
+        "hosp_c_guideline_amiodarone_rivaroxaban::s3c0::e2f7dfbd"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_amiodarone_rivaroxaban"
+      ]
+    },
+    {
+      "id": "three_hop_09",
+      "tenant_id": "HOSP_C",
+      "hop_count": 3,
+      "question": "Rifampin induces an enzyme that metabolizes a statin; which formulary tier is that statin in at HOSP_C?",
+      "gold_answer": "Tier 1 (atorvastatin, via CYP3A4).",
+      "gold_node_ids": [
+        "DRUG:rifampin",
+        "ENZYME:cyp3a4",
+        "DRUG:atorvastatin"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin::s2c0::5f61d5cf",
+        "hosp_c_guideline_tuberculosis_rifampin::s3c0::fd898c17",
+        "hosp_c_sop_formulary_tiers_prior_auth::s2c0::f6f1dbb5"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_tuberculosis_rifampin",
+        "hosp_c_sop_formulary_tiers_prior_auth"
+      ]
+    },
+    {
+      "id": "three_hop_10",
+      "tenant_id": "HOSP_C",
+      "hop_count": 3,
+      "question": "A patient with major depressive disorder takes Zoloft; for which gastrointestinal condition must the interacting antiplatelet be avoided?",
+      "gold_answer": "Active gastrointestinal bleeding (aspirin; ICD-10 K92.2).",
+      "gold_node_ids": [
+        "CONDITION:major_depression",
+        "DRUG:sertraline",
+        "DRUG:aspirin",
+        "CONDITION:gi_bleeding"
+      ],
+      "gold_chunk_ids": [
+        "hosp_c_guideline_depression_bleeding::s2c0::897d4eac",
+        "hosp_c_guideline_depression_bleeding::s3c0::3e89ba70"
+      ],
+      "gold_doc_ids": [
+        "hosp_c_guideline_depression_bleeding"
+      ]
+    }
+  ]
+}

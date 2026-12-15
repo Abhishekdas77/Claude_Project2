@@ -1,0 +1,15 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/local/
+*.log
+node_modules/
+.DS_Store
+# load-test raw output can be large; keep curated reports only
+tests/load/*.tmp

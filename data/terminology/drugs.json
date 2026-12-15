@@ -1,0 +1,207 @@
+{
+ "_note": "Synthetic hackathon dictionary; no PHI. Codes illustrative.",
+ "entries": [
+  {
+   "node_id": "DRUG:warfarin",
+   "type": "Drug",
+   "name": "warfarin",
+   "aliases": [
+    "Coumadin",
+    "Jantoven",
+    "warfarin sodium"
+   ],
+   "codes": {
+    "rxnorm": "11289"
+   },
+   "description": "Vitamin K antagonist anticoagulant"
+  },
+  {
+   "node_id": "DRUG:amiodarone",
+   "type": "Drug",
+   "name": "amiodarone",
+   "aliases": [
+    "Cordarone",
+    "Pacerone"
+   ],
+   "codes": {
+    "rxnorm": "703"
+   },
+   "description": "Antiarrhythmic; CYP2C9/3A4 inhibitor"
+  },
+  {
+   "node_id": "DRUG:aspirin",
+   "type": "Drug",
+   "name": "aspirin",
+   "aliases": [
+    "Bayer",
+    "Ecotrin",
+    "acetylsalicylic acid",
+    "ASA"
+   ],
+   "codes": {
+    "rxnorm": "1191"
+   },
+   "description": "Antiplatelet NSAID"
+  },
+  {
+   "node_id": "DRUG:clopidogrel",
+   "type": "Drug",
+   "name": "clopidogrel",
+   "aliases": [
+    "Plavix"
+   ],
+   "codes": {
+    "rxnorm": "32968"
+   },
+   "description": "P2Y12 antiplatelet"
+  },
+  {
+   "node_id": "DRUG:omeprazole",
+   "type": "Drug",
+   "name": "omeprazole",
+   "aliases": [
+    "Prilosec"
+   ],
+   "codes": {
+    "rxnorm": "7646"
+   },
+   "description": "Proton pump inhibitor; CYP2C19 inhibitor"
+  },
+  {
+   "node_id": "DRUG:fluconazole",
+   "type": "Drug",
+   "name": "fluconazole",
+   "aliases": [
+    "Diflucan"
+   ],
+   "codes": {
+    "rxnorm": "4450"
+   },
+   "description": "Azole antifungal; CYP2C9/3A4 inhibitor"
+  },
+  {
+   "node_id": "DRUG:metformin",
+   "type": "Drug",
+   "name": "metformin",
+   "aliases": [
+    "Glucophage",
+    "metformin hydrochloride"
+   ],
+   "codes": {
+    "rxnorm": "6809"
+   },
+   "description": "Biguanide antidiabetic"
+  },
+  {
+   "node_id": "DRUG:lisinopril",
+   "type": "Drug",
+   "name": "lisinopril",
+   "aliases": [
+    "Zestril",
+    "Prinivil"
+   ],
+   "codes": {
+    "rxnorm": "29046"
+   },
+   "description": "ACE inhibitor"
+  },
+  {
+   "node_id": "DRUG:atorvastatin",
+   "type": "Drug",
+   "name": "atorvastatin",
+   "aliases": [
+    "Lipitor"
+   ],
+   "codes": {
+    "rxnorm": "83367"
+   },
+   "description": "HMG-CoA reductase inhibitor"
+  },
+  {
+   "node_id": "DRUG:simvastatin",
+   "type": "Drug",
+   "name": "simvastatin",
+   "aliases": [
+    "Zocor"
+   ],
+   "codes": {
+    "rxnorm": "36567"
+   },
+   "description": "HMG-CoA reductase inhibitor"
+  },
+  {
+   "node_id": "DRUG:apixaban",
+   "type": "Drug",
+   "name": "apixaban",
+   "aliases": [
+    "Eliquis"
+   ],
+   "codes": {
+    "rxnorm": "1364430"
+   },
+   "description": "Factor Xa inhibitor anticoagulant"
+  },
+  {
+   "node_id": "DRUG:rivaroxaban",
+   "type": "Drug",
+   "name": "rivaroxaban",
+   "aliases": [
+    "Xarelto"
+   ],
+   "codes": {
+    "rxnorm": "1114195"
+   },
+   "description": "Factor Xa inhibitor anticoagulant"
+  },
+  {
+   "node_id": "DRUG:digoxin",
+   "type": "Drug",
+   "name": "digoxin",
+   "aliases": [
+    "Lanoxin"
+   ],
+   "codes": {
+    "rxnorm": "3407"
+   },
+   "description": "Cardiac glycoside"
+  },
+  {
+   "node_id": "DRUG:ibuprofen",
+   "type": "Drug",
+   "name": "ibuprofen",
+   "aliases": [
+    "Advil",
+    "Motrin"
+   ],
+   "codes": {
+    "rxnorm": "5640"
+   },
+   "description": "NSAID"
+  },
+  {
+   "node_id": "DRUG:sertraline",
+   "type": "Drug",
+   "name": "sertraline",
+   "aliases": [
+    "Zoloft"
+   ],
+   "codes": {
+    "rxnorm": "36437"
+   },
+   "description": "SSRI antidepressant"
+  },
+  {
+   "node_id": "DRUG:rifampin",
+   "type": "Drug",
+   "name": "rifampin",
+   "aliases": [
+    "Rifadin",
+    "rifampicin"
+   ],
+   "codes": {
+    "rxnorm": "9384"
+   },
+   "description": "Antibiotic; strong CYP inducer"
+  }
+ ]
+}

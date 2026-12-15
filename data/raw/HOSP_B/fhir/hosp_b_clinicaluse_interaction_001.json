@@ -1,0 +1,54 @@
+{
+  "id": "cud-hosp_b-1",
+  "interaction": {
+    "effect": {
+      "concept": {
+        "text": "Raised INR"
+      }
+    },
+    "interactant": [
+      {
+        "item": {
+          "concept": {
+            "coding": [
+              {
+                "code": "11289",
+                "display": "Coumadin",
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+              }
+            ],
+            "text": "Coumadin"
+          }
+        }
+      }
+    ]
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_B",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "ClinicalUseDefinition",
+  "subject": [
+    {
+      "concept": {
+        "coding": [
+          {
+            "code": "703",
+            "display": "Cordarone",
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+          }
+        ],
+        "text": "Cordarone"
+      }
+    }
+  ],
+  "type": "interaction"
+}

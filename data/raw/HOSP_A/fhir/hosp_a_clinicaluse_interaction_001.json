@@ -1,0 +1,54 @@
+{
+  "id": "cud-hosp_a-1",
+  "interaction": {
+    "effect": {
+      "concept": {
+        "text": "Increased apixaban exposure and bleeding risk"
+      }
+    },
+    "interactant": [
+      {
+        "item": {
+          "concept": {
+            "coding": [
+              {
+                "code": "1364430",
+                "display": "Eliquis",
+                "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+              }
+            ],
+            "text": "Eliquis"
+          }
+        }
+      }
+    ]
+  },
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_A",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "resourceType": "ClinicalUseDefinition",
+  "subject": [
+    {
+      "concept": {
+        "coding": [
+          {
+            "code": "4450",
+            "display": "Diflucan",
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm"
+          }
+        ],
+        "text": "Diflucan"
+      }
+    }
+  ],
+  "type": "interaction"
+}

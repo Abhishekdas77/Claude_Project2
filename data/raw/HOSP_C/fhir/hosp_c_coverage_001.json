@@ -1,0 +1,39 @@
+{
+  "beneficiary": {
+    "display": "Priya Hallowell-Banerjee",
+    "reference": "Patient/pt-c-001"
+  },
+  "class": [
+    {
+      "name": "Rx",
+      "type": {
+        "text": "plan"
+      },
+      "value": "Platinum Rx Tier 3 - PA-601"
+    }
+  ],
+  "id": "cov-hosp_c-001",
+  "meta": {
+    "tag": [
+      {
+        "code": "HOSP_C",
+        "system": "urn:hospital_tenant_id"
+      },
+      {
+        "code": "SYNTHETIC",
+        "system": "urn:synthetic"
+      }
+    ]
+  },
+  "payor": [
+    {
+      "display": "Synthetic Health Plan C"
+    }
+  ],
+  "resourceType": "Coverage",
+  "status": "active",
+  "subscriberId": "SUB-C-5520836",
+  "type": {
+    "text": "Prescription drug plan"
+  }
+}

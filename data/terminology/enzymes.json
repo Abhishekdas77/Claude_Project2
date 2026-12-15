@@ -1,0 +1,45 @@
+{
+ "_note": "Synthetic hackathon dictionary; no PHI. Codes illustrative.",
+ "entries": [
+  {
+   "node_id": "ENZYME:cyp2c9",
+   "type": "Enzyme",
+   "name": "CYP2C9",
+   "aliases": [
+    "cytochrome P450 2C9"
+   ],
+   "codes": {},
+   "description": "CYP2C9 metabolic enzyme"
+  },
+  {
+   "node_id": "ENZYME:cyp3a4",
+   "type": "Enzyme",
+   "name": "CYP3A4",
+   "aliases": [
+    "cytochrome P450 3A4"
+   ],
+   "codes": {},
+   "description": "CYP3A4 metabolic enzyme"
+  },
+  {
+   "node_id": "ENZYME:cyp2c19",
+   "type": "Enzyme",
+   "name": "CYP2C19",
+   "aliases": [
+    "cytochrome P450 2C19"
+   ],
+   "codes": {},
+   "description": "CYP2C19 metabolic enzyme"
+  },
+  {
+   "node_id": "ENZYME:cyp2d6",
+   "type": "Enzyme",
+   "name": "CYP2D6",
+   "aliases": [
+    "cytochrome P450 2D6"
+   ],
+   "codes": {},
+   "description": "CYP2D6 metabolic enzyme"
+  }
+ ]
+}
