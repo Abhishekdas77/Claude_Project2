@@ -42,6 +42,8 @@ class QueryResponse(BaseModel):
     circuit_state: str
     guard_category: str | None = None
     seed_entities: list[str] = []
+    subgraph: dict[str, list[str]] = {}      # node_ids / edge_ids of the context the model saw (for the UI highlight)
+    trace: list[str] = []                    # graph nodes executed, in order (for the DAG highlight)
     metrics: QueryMetrics
 
 

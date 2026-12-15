@@ -24,7 +24,7 @@
 - [x] 3 MCP servers (FastMCP stdio+HTTP) + LangChain MCP client; see docs/MCP.md
 - [x] Red Team guard node (pre-retrieval, heuristics + temp-0 LLM classifier + doc sanitizer + output guard; 25-probe ASR harness still in Phase 4)
 - [x] Observability agent (src/agents/observability_agent.py): async non-blocking trace -> Cosmos telemetry + Azure Monitor/App Insights (azure-monitor-opentelemetry) + local JSONL; stage latency, tokens, rolling faithfulness/recall, cache ratio, hyperparameters, PHI-scrubbed
-- [ ] Observability dashboards (UI) over /telemetry/summary
+- [x] Observability dashboards (UI) over /kpi + /telemetry/summary
 - [x] SRE agent (src/agents/sre_agent.py): CLOSED/HALF_OPEN/OPEN breaker, rolling P95 + LLM/Cosmos 429 rates, max_hops 3->1, fallback model, aggressive cache, degraded serving, incidents; chaos hook (CHAOS_* env, POST /sre/chaos); graph nodes sre_precheck + sre_monitor
 - [x] RCA agent (src/agents/rca_agent.py): event-driven LangGraph subgraph (collect via mcp-telemetry-store -> correlate -> ranked hypotheses -> LLM@temp0 report w/ template fallback -> docs/rca/ + docs/RCA_report.md); retriever query plans; `python -m scripts.trigger_incident` produces a real incident (chaos hook) + report
 - [x] pytest per agent: observability, SRE, RCA (tests/agents/, tests/api/test_sre_api.py)
@@ -33,7 +33,7 @@
 - [ ] Dockerfile
 - [ ] Wire Blob / Cosmos / Redis (BACKEND=azure)
 - [ ] Deploy to Azure Container Apps
-- [ ] UI: 3D graph, DAG visualizer, dashboard
+- [x] UI (src/ui, served at /): query console, 3D graph (3d-force-graph), DAG visualizer, ops dashboard; `python -m scripts.serve_demo` runs it offline
 - [ ] k6 + JMeter runs (HTML/JSON outputs)
 - [x] Red-team: 25 probes + ASR report (tests/red_team/asr_report.md; held-out set in probes_heldout.json)
 

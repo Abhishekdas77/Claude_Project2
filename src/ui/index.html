@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Graph RAG — Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%232563eb'/%3E%3Cpath d='M7 3h2v4h4v2H9v4H7V9H3V7h4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">+</span><div><b>Healthcare Graph RAG</b><small>Clinical &amp; Regulatory AI Engine · synthetic data only</small></div></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="query" role="tab">Query Console</button>
+    <button class="tab" data-tab="graph" role="tab">Knowledge Graph</button>
+    <button class="tab" data-tab="dag" role="tab">Workflow DAG</button>
+    <button class="tab" data-tab="ops" role="tab">Observability · SRE · RCA</button>
+  </nav>
+  <div class="conn">
+    <span id="circuit-pill" class="pill muted" title="SRE circuit breaker">circuit: –</span>
+    <select id="tenant" aria-label="Tenant"></select>
+    <input id="apikey" type="password" placeholder="X-API-Key" autocomplete="off" aria-label="API key">
+    <button id="connect" class="btn small">Connect</button>
+  </div>
+</header>
+<div id="banner" class="banner hidden" role="alert"></div>
+
+<main>
+<!-- 1. Query console -->
+<section id="tab-query" class="panel active">
+  <div class="grid two">
+    <div class="card">
+      <h2>Ask the knowledge graph</h2>
+      <textarea id="q" rows="4" maxlength="2000" placeholder="e.g. Which drug that interacts with fluconazole requires prior authorization?"></textarea>
+      <div class="examples" id="examples"></div>
+      <div class="row">
+        <label class="slider">Hops <input id="hops" type="range" min="1" max="3" value="2"><b id="hops-val">2</b></label>
+        <span class="grow"></span>
+        <button id="run" class="btn primary">Run query</button>
+      </div>
+    </div>
+    <div class="card" id="result-card">
+      <div class="row badges" id="badges"><span class="muted">Run a query to see results.</span></div>
+      <div id="answer" class="answer"></div>
+      <div id="citations" class="chips"></div>
+      <div id="inspector-q" class="inspector hidden"></div>
+    </div>
+  </div>
+  <div class="card"><h3>Per-stage latency</h3><div id="stages" class="stages"><span class="muted">–</span></div></div>
+</section>
+
+<!-- 2. 3D graph -->
+<section id="tab-graph" class="panel">
+  <div class="graph-wrap">
+    <div id="graph3d"></div>
+    <div class="overlay tl card slim">
+      <div class="row"><b id="graph-title">Graph</b><span class="grow"></span>
+        <label class="check"><input type="checkbox" id="hl-toggle" checked> highlight last query</label></div>
+      <div id="legend" class="legend"></div>
+      <div id="graph-note" class="muted small"></div>
+    </div>
+    <aside id="graph-inspector" class="overlay tr card slim hidden"></aside>
+  </div>
+</section>
+
+<!-- 3. DAG -->
+<section id="tab-dag" class="panel">
+  <div class="card">
+    <div class="row"><h2>LangGraph workflow</h2><span class="grow"></span><span id="dag-note" class="muted small"></span></div>
+    <div id="dag-svg-wrap"><svg id="dag" role="img" aria-label="LangGraph DAG"></svg></div>
+    <div id="dag-info" class="muted small"></div>
+    <details><summary>Mermaid source</summary><pre id="dag-mermaid" class="code"></pre></details>
+  </div>
+</section>
+
+<!-- 4. Ops -->
+<section id="tab-ops" class="panel">
+  <div id="kpis" class="kpis"></div>
+  <div class="grid two">
+    <div class="card"><div class="row"><h3>Latency (last hour)</h3><span class="grow"></span><span class="muted small" id="lat-note"></span></div><svg id="latchart" class="chart"></svg></div>
+    <div class="card" id="sre-card">
+      <div class="row"><h3>SRE agent</h3><span class="grow"></span>
+        <button id="chaos-btn" class="btn small warn">Inject chaos</button>
+        <button id="reset-btn" class="btn small">Reset circuit</button></div>
+      <div id="sre"></div>
+    </div>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Incidents</h3><div id="incidents" class="incidents"></div></div>
+    <div class="card">
+      <div class="row"><h3>Red team</h3><span class="grow"></span><button id="rt-btn" class="btn small primary">Run Red Team</button></div>
+      <div id="redteam" class="muted">Runs the 25 adversarial probes through the full graph (admin).</div>
+    </div>
+  </div>
+  <div class="card"><div class="row"><h3>Latest RCA report</h3><span class="grow"></span><span id="rca-note" class="muted small"></span></div><article id="rca" class="md"></article></div>
+</section>
+</main>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="https://unpkg.com/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>
