@@ -145,16 +145,24 @@ def make_nodes(sv: Services | None) -> dict[str, Callable[[GraphState], Awaitabl
         mentions = sv.resolver.find_entities(state["redacted_query"])  # span detection; canonicalisation below via MCP
         by_surface = list(dict.fromkeys(m.surface for m in mentions))
 
+        mcp_errors: list[str] = []
+
         async def link(term: str) -> tuple[str | None, bool]:
             try:
+                fault = getattr(sv.sre, "mcp_fault", None)   # chaos hook: injected MCP tool timeout
+                if fault:
+                    await fault("resolve_canonical_entity")
                 r = await sv.terminology.resolve(term)
                 return ((r.get("entity") or {}).get("node_id") if r.get("resolved") else None), False
             except Exception as exc:  # MCP server down -> local resolver (same data), flagged in metrics
-                log.warning("mcp-clinical-terminology failed (%s: %s); using local resolver", type(exc).__name__, exc)
+                log.warning("mcp-clinical-terminology failed (%s); using local resolver", type(exc).__name__)   # message may echo the term
+                mcp_errors.append("timeout" if isinstance(exc, (TimeoutError, asyncio.TimeoutError)) else type(exc).__name__)
                 return sv.resolver.resolve(term).node_id, True
         linked = await asyncio.gather(*(link(t) for t in by_surface))
         seeds = list(dict.fromkeys(n for n, _ in linked if n))
         m = {"seed_count": len(seeds), "terminology_fallback": any(f for _, f in linked)}
+        if mcp_errors:
+            m["mcp_error"] = mcp_errors[0]
         if not seeds:
             return {"seed_entities": [], "status": "insufficient_evidence", "answer": NO_ENTITY_MSG, "faithfulness": None,
                     "citations": [], "metrics": m}
@@ -177,7 +185,7 @@ def make_nodes(sv: Services | None) -> dict[str, Callable[[GraphState], Awaitabl
             return {"error": f"{type(exc).__name__}: {exc}"[:300], "status": "degraded", "answer": DEGRADED_MSG, "faithfulness": None,
                     "citations": [], "circuit_state": d.circuit_state, "metrics": {"retrieve_error": type(exc).__name__}}
         return {"subgraph": out, "error": None, "circuit_state": d.circuit_state,
-                "metrics": {"hops_applied": out["max_hops_applied"], "missing_seeds": out["missing_seeds"]}}
+                "metrics": {"hops_applied": out["max_hops_applied"], "missing_seeds": out["missing_seeds"], "query_plan": out.get("plan")}}
 
     # 6 -------------------------------------------------------------------------------------------
     async def prune_and_budget(state: GraphState) -> dict[str, Any]:

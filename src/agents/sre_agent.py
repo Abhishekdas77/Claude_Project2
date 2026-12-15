@@ -67,12 +67,16 @@ class ChaosHook:
         self.llm_429_rate = settings.chaos_llm_429_rate if self.enabled else 0.0
         self.cosmos_429_rate = settings.chaos_cosmos_429_rate if self.enabled else 0.0
         self.fallback_429_too = settings.chaos_fallback_429_too if self.enabled else False
+        self.mcp_timeout_rate = settings.chaos_mcp_timeout_rate if self.enabled else 0.0
+        self.history: deque[dict[str, Any]] = deque(maxlen=50)   # every configure/clear, so incident reports can disclose injected faults
+        if self._active():
+            self._note("env")
 
     def configure(self, *, latency_ms: float | None = None, llm_429_rate: float | None = None, cosmos_429_rate: float | None = None,
-                  fallback_429_too: bool | None = None) -> dict[str, Any]:
+                  fallback_429_too: bool | None = None, mcp_timeout_rate: float | None = None) -> dict[str, Any]:
         if not self.enabled:
             raise PermissionError("chaos is disabled (set CHAOS_ENABLED=true)")
-        for name, v in (("llm_429_rate", llm_429_rate), ("cosmos_429_rate", cosmos_429_rate)):
+        for name, v in (("llm_429_rate", llm_429_rate), ("cosmos_429_rate", cosmos_429_rate), ("mcp_timeout_rate", mcp_timeout_rate)):
             if v is not None and not 0 <= v <= 1:
                 raise ValueError(f"{name} must be between 0 and 1")
         if latency_ms is not None and not 0 <= latency_ms <= 60_000:
@@ -82,24 +86,49 @@ class ChaosHook:
             self.llm_429_rate = self.llm_429_rate if llm_429_rate is None else float(llm_429_rate)
             self.cosmos_429_rate = self.cosmos_429_rate if cosmos_429_rate is None else float(cosmos_429_rate)
             self.fallback_429_too = self.fallback_429_too if fallback_429_too is None else bool(fallback_429_too)
+            self.mcp_timeout_rate = self.mcp_timeout_rate if mcp_timeout_rate is None else float(mcp_timeout_rate)
         log.warning("chaos configured: %s", self.snapshot())
+        self._note("set")
         return self.snapshot()
 
     def clear(self) -> dict[str, Any]:
         with self._lock:
-            self.latency_ms = self.llm_429_rate = self.cosmos_429_rate = 0.0
+            self.latency_ms = self.llm_429_rate = self.cosmos_429_rate = self.mcp_timeout_rate = 0.0
             self.fallback_429_too = False
+        self._note("cleared")
         return self.snapshot()
+
+    def _active(self) -> dict[str, Any]:
+        return {k: v for k, v in self.snapshot().items() if k != "enabled" and v}
+
+    def _note(self, what: str) -> None:
+        self.history.append({"ts": time.time(), "what": what, "config": self._active()})
+
+    def injected_since(self, since_epoch: float) -> str | None:
+        """Human-readable list of fault injections at/after `since_epoch` (or still active); None if the platform was never perturbed."""
+        rows = [h for h in self.history if h["ts"] >= since_epoch]
+        if not rows and not self._active():
+            return None
+        def fmt(h: dict[str, Any]) -> str:
+            ts = time.strftime("%H:%M:%SZ", time.gmtime(h["ts"]))
+            return f"{ts} {h['what']}" + (": " + ", ".join(f"{k}={v}" for k, v in h["config"].items()) if h["config"] else "")
+        return "; ".join(fmt(h) for h in rows) or "currently active: " + ", ".join(f"{k}={v}" for k, v in self._active().items())
 
     def snapshot(self) -> dict[str, Any]:
         return {"enabled": self.enabled, "latency_ms": self.latency_ms, "llm_429_rate": self.llm_429_rate,
-                "cosmos_429_rate": self.cosmos_429_rate, "fallback_429_too": self.fallback_429_too}
+                "cosmos_429_rate": self.cosmos_429_rate, "fallback_429_too": self.fallback_429_too,
+                "mcp_timeout_rate": self.mcp_timeout_rate}
 
     async def retrieval_fault(self) -> None:
         if self.latency_ms > 0:
             await asyncio.sleep(self.latency_ms / 1000)
         if self.cosmos_429_rate > 0 and self._rng() < self.cosmos_429_rate:
             raise CosmosThrottledError("429 RequestRateTooLarge: request rate is large, RU/s exhausted (chaos)")
+
+    async def mcp_fault(self, tool: str) -> None:
+        if self.mcp_timeout_rate > 0 and self._rng() < self.mcp_timeout_rate:
+            await asyncio.sleep(min(self.latency_ms, 200) / 1000)   # a hung call burns time before it gives up
+            raise TimeoutError(f"MCP tool {tool!r} timed out (chaos)")
 
     async def llm_fault(self, role: str) -> None:
         if self.llm_429_rate > 0 and (role == "primary" or self.fallback_429_too) and self._rng() < self.llm_429_rate:
@@ -151,6 +180,7 @@ class SREAgent:
         self._alerts: list[dict[str, Any]] = []
         self._threads: list[threading.Thread] = []
         self._tenants: dict[str, float] = {}
+        self._listeners: list[Callable[[dict[str, Any], list[str]], None]] = []
         self._seq = 0
         self.counters = {"requests": 0, "degraded_served": 0, "opens": 0, "stage_errors": 0}
 
@@ -158,6 +188,10 @@ class SREAgent:
     def bind(self, services: Any) -> None:
         """Incidents are written to the store behind services.telemetry (read lazily: tests / API swap it)."""
         self._repo_getter = lambda: getattr(services.telemetry, "repo", None)
+
+    def add_listener(self, fn: Callable[[dict[str, Any], list[str]], None]) -> None:
+        """Event hook: `fn(alert, tenants)` runs on the alert thread after the incidents are written (RCA agent trigger)."""
+        self._listeners.append(fn)
 
     # ---- thresholds / state ---------------------------------------------------------------------
     @property
@@ -227,7 +261,7 @@ class SREAgent:
             self._samples.clear()   # the failures that tripped the breaker must not re-trip it
             self._throttled, self._reasons = False, ()
             sev, title = "low", "SRE: circuit CLOSED - recovered"
-        self._record_event("transition", {"from": old.value, "to": new.value, "why": why}, sev, title, why)
+        self._record_event("transition", {"from": old.value, "to": new.value, "why": why}, sev, title, why, new.value)
 
     def _set_throttled(self, on: bool, reasons: tuple[str, ...]) -> None:
         if on != self._throttled:
@@ -238,11 +272,11 @@ class SREAgent:
         if on:
             self._reasons = reasons
 
-    def _record_event(self, kind: str, data: dict[str, Any], severity: str, title: str, why: str) -> None:
+    def _record_event(self, kind: str, data: dict[str, Any], severity: str, title: str, why: str, state: str | None = None) -> None:
         self._seq += 1
         ev = {"ts": time.time(), "kind": kind, **data}
         self._events.append(ev)
-        self._alerts.append({"seq": self._seq, "severity": severity, "title": title, "kind": kind, "labels": ["sre", kind],
+        self._alerts.append({"seq": self._seq, "ts": ev["ts"], "state": state, "reasons": list(self._reasons), "severity": severity, "title": title, "kind": kind, "labels": ["sre", kind],
                              "description": f"{why}. window={self._stats(self.clock()).as_dict()}; actions={self._actions()}"})
         log.warning("sre %s", {"event": kind, **data})
 
@@ -300,6 +334,9 @@ class SREAgent:
     async def llm_fault(self, role: str) -> None:
         await self.chaos.llm_fault(role)
 
+    async def mcp_fault(self, tool: str) -> None:
+        await self.chaos.mcp_fault(tool)
+
     # ---- post-execution monitor ---------------------------------------------------------------------
     async def observe(self, state: dict[str, Any]) -> dict[str, Any]:
         """Record the outcome of the request, drive the state machine, flush alerts in the background."""
@@ -356,15 +393,18 @@ class SREAgent:
 
     def _write_incidents(self, batch: list[dict[str, Any]], tenants: list[str]) -> None:
         repo = self._repo_getter() if self._repo_getter else None
-        if repo is None:
-            return
         for a in batch:
-            for t in tenants:   # health is platform-wide; every tenant that was active sees it in its own partition
+            for t in (tenants if repo is not None else []):   # health is platform-wide; every tenant that was active sees it in its own partition
                 try:
                     repo.write_incident(t, a["title"], a["severity"], a["description"], "sre", a["labels"],
                                         f"INC-sre-{a['kind']}-{int(time.time())}-{a['seq']}")
                 except Exception as exc:   # alerting must never take the service down
                     log.warning("sre alert write failed tenant=%s: %s", t, exc)
+            for fn in self._listeners:   # event-driven consumers (RCA); a failing listener must not stop the others
+                try:
+                    fn(a, tenants)
+                except Exception:
+                    log.exception("sre alert listener failed")
 
     def drain(self, timeout: float = 5.0) -> None:
         """Wait for background alert writes (tests, shutdown)."""

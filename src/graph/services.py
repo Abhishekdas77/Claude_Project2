@@ -76,6 +76,11 @@ class RepoTelemetrySink:
                 self.repo.write_metric(tenant_id, m, float(v), tags={"status": record.get("status", "")})
 
 
+    def flush(self) -> None:
+        """Persist the local Cosmos stand-in to disk so the mcp-telemetry-store subprocess sees the traces (no-op on Cosmos)."""
+        self.repo.docs.flush()
+
+
 class NullTelemetrySink:
     def emit(self, tenant_id: str, record: dict[str, Any]) -> None:
         return None
@@ -125,6 +130,7 @@ class Services:
     resolver: EntityResolver = field(default_factory=get_default_resolver)
     ledger: TokenLedger = field(default_factory=TokenLedger)
     observability: Any = None   # src.agents.observability_agent.ObservabilityAgent (created in __post_init__)
+    rca: Any = None             # src.agents.rca_agent.RCAAgent (event-driven; subscribed to the SRE agent's alerts)
 
     def __post_init__(self) -> None:
         if self.observability is None:
@@ -151,4 +157,9 @@ class Services:
             sv.sre = SREAgent(s)
         if hasattr(sv.sre, "bind"):
             sv.sre.bind(sv)   # alerts go to the incidents store behind sv.telemetry
+        if s.rca_auto and hasattr(sv.sre, "add_listener"):
+            from src.agents.rca_agent import RCAAgent   # lazy: the agent imports config only, but keeps graph import light
+
+            sv.rca = RCAAgent(s, services=sv)
+            sv.rca.attach(sv.sre)   # circuit OPEN / recovered -> RCA report
         return sv

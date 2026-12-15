@@ -85,6 +85,15 @@ class Settings(BaseSettings):
     chaos_llm_429_rate: float = Field(0.0, ge=0, le=1)   # probability the primary LLM call fails with HTTP 429
     chaos_fallback_429_too: bool = False                 # storm hits the fallback model as well (-> degraded answers)
     chaos_cosmos_429_rate: float = Field(0.0, ge=0, le=1)  # probability a retrieval fails with Cosmos 429 / RU exhausted
+    chaos_mcp_timeout_rate: float = Field(0.0, ge=0, le=1)  # probability an MCP tool call (entity linking) times out
+
+    # --- RCA agent ---
+    rca_auto: bool = True                                 # generate an RCA when the SRE agent raises a critical alert (circuit OPEN)
+    rca_dir: str = "docs/rca"                             # timestamped reports (relative paths resolve against the repo root)
+    rca_latest_path: str = "docs/RCA_report.md"           # the newest report is mirrored here; served by GET /rca/latest
+    rca_lookback_s: int = Field(900, gt=0)                # evidence window before the triggering alert
+    rca_cooldown_s: float = Field(120.0, ge=0)            # debounce for OPEN-triggered reports
+    rca_max_traces: int = Field(100, ge=1, le=100)        # traces pulled per tenant from mcp-telemetry-store
 
     # --- observability sinks ---
     applicationinsights_connection_string: SecretStr | None = None   # Azure Monitor (backend=azure); blank => disabled

@@ -139,6 +139,8 @@ class ObservabilityAgent:
         self.sinks = default_sinks(settings) if sinks is None else sinks
         self._q: queue.Queue[Callable[[], None]] = queue.Queue(maxsize=settings.telemetry_queue_size)
         self._worker: threading.Thread | None = None
+        self._flushables: dict[int, Any] = {}      # telemetry sinks with flush(), persisted when the queue goes idle
+        self._last_flush = 0.0
         self._lock = threading.Lock()
         w = settings.telemetry_rolling_window
         self._faith: dict[str, deque[float]] = {}
@@ -206,6 +208,8 @@ class ObservabilityAgent:
             "token_reduction_pct": m.get("token_reduction_pct"), "tokens_baseline": m.get("tokens_baseline"),
             "tokens_context": m.get("tokens_context"), "model": m.get("model"), "fallback_used": m.get("fallback_used"),
             "error": (str(state["error"])[:300] if state.get("error") else None),
+            "query_plan": _anonymise_plan(m.get("query_plan")),                       # graph traversal plan of the (last) retrieval, see retriever.plan
+            "mcp_fallback": bool(m.get("terminology_fallback")), "mcp_error": m.get("mcp_error"),   # mcp-clinical-terminology call failed
             "hyperparameters": sv.settings.hyperparameters(),
             "path": state.get("trace", []), "node_ms": node_ms,
         }
@@ -235,6 +239,8 @@ class ObservabilityAgent:
         rec = _scrub_deep(rec)
         obs_log.info(json.dumps({"event": "request_completed", **rec}, default=str))
         flat = {k: v for k, v in rec.items() if v is not None}
+        if hasattr(sv.telemetry, "flush"):
+            self._flushables[id(sv.telemetry)] = sv.telemetry
         for sink in [sv.telemetry, *self.sinks]:
             try:
                 sink.emit(tenant, flat)
@@ -272,17 +278,43 @@ class ObservabilityAgent:
                 log.exception("observability job failed")
             finally:
                 self._q.task_done()
+            if self._q.empty():
+                self._persist(False)
+
+    def _persist(self, force: bool) -> None:
+        """Write the local store to disk (at most every 2 s unless forced) - lets other processes read fresh telemetry."""
+        if not self._flushables or (not force and time.monotonic() - self._last_flush < 2.0):
+            return
+        self._last_flush = time.monotonic()
+        for sink in list(self._flushables.values()):
+            try:
+                sink.flush()
+            except Exception as exc:
+                log.warning("telemetry persist failed: %s", exc)
 
     def flush(self, timeout: float = 5.0) -> bool:
         """Block until queued traces are written (tests, shutdown). Returns False on timeout."""
         end = time.monotonic() + timeout
         while self._q.unfinished_tasks and time.monotonic() < end:
             time.sleep(0.005)
+        self._persist(True)
         return not self._q.unfinished_tasks
 
     def stats(self) -> dict[str, Any]:
         with self._lock:
             return {**self.counters, "pending": self._q.unfinished_tasks, "sinks": [type(s).__name__ for s in self.sinks]}
+
+
+def _anonymise_plan(plan: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Keep the shape of the traversal (fan-out, timings) but not which entities the question named."""
+    if not plan:
+        return None
+    def tag(seed: str) -> str:
+        return f"{seed.split(':', 1)[0]}#{hashlib.sha1(seed.encode()).hexdigest()[:6]}"
+    out = {k: v for k, v in plan.items() if k not in ("seeds", "missing_seeds", "per_seed")}
+    out["seed_count"], out["missing_seed_count"] = len(plan.get("seeds", [])), len(plan.get("missing_seeds", []))
+    out["per_seed"] = [{**ps, "seed": tag(ps["seed"])} for ps in plan.get("per_seed", [])]
+    return out
 
 
 def _scrub_deep(obj: Any, key: str = "") -> Any:

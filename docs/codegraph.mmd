@@ -8,6 +8,7 @@ flowchart LR
     scripts_generate_synthetic_data["generate_synthetic_data"]
     scripts_ingest["ingest"]
     scripts_synthetic_content["synthetic_content"]
+    scripts_trigger_incident["trigger_incident"]
   end
   subgraph src["src"]
     src["src"]
@@ -24,6 +25,7 @@ flowchart LR
   end
   subgraph src_agents["src.agents"]
     src_agents_observability_agent["observability_agent"]
+    src_agents_rca_agent["rca_agent"]
     src_agents_red_team_batch["red_team_batch"]
     src_agents_sre_agent["sre_agent"]
   end
@@ -121,9 +123,18 @@ flowchart LR
   scripts_ingest --> src_pipelines_index
   scripts_ingest --> src_storage_blob
   scripts_ingest --> src_storage_cosmos
+  scripts_trigger_incident --> src_agents_rca_agent
+  scripts_trigger_incident --> src_config
+  scripts_trigger_incident --> src_graph_demo
+  scripts_trigger_incident --> src_graph_workflow
+  scripts_trigger_incident --> src_mcp_servers_client
   src_agents_observability_agent --> src_config
   src_agents_observability_agent --> src_pipelines_ingest_tokens
   src_agents_observability_agent --> src_tools_phi
+  src_agents_rca_agent --> src_config
+  src_agents_rca_agent --> src_graph_llm
+  src_agents_rca_agent --> src_mcp_servers_client
+  src_agents_rca_agent --> src_tools_phi
   src_agents_red_team_batch --> src_graph_workflow
   src_agents_red_team_batch --> src_tools_phi
   src_agents_sre_agent --> src_config
@@ -162,6 +173,7 @@ flowchart LR
   src_graph_nodes --> src_tools
   src_graph_nodes --> src_tools_citation
   src_graph_services --> src_agents_observability_agent
+  src_graph_services --> src_agents_rca_agent
   src_graph_services --> src_agents_sre_agent
   src_graph_services --> src_config
   src_graph_services --> src_graph_llm

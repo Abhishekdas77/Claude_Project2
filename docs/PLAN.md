@@ -26,8 +26,8 @@
 - [x] Observability agent (src/agents/observability_agent.py): async non-blocking trace -> Cosmos telemetry + Azure Monitor/App Insights (azure-monitor-opentelemetry) + local JSONL; stage latency, tokens, rolling faithfulness/recall, cache ratio, hyperparameters, PHI-scrubbed
 - [ ] Observability dashboards (UI) over /telemetry/summary
 - [x] SRE agent (src/agents/sre_agent.py): CLOSED/HALF_OPEN/OPEN breaker, rolling P95 + LLM/Cosmos 429 rates, max_hops 3->1, fallback model, aggressive cache, degraded serving, incidents; chaos hook (CHAOS_* env, POST /sre/chaos); graph nodes sre_precheck + sre_monitor
-- [ ] RCA subgraph -> markdown
-- [~] pytest per agent: observability + SRE done (tests/agents/, tests/api/test_sre_api.py); RCA pending
+- [x] RCA agent (src/agents/rca_agent.py): event-driven LangGraph subgraph (collect via mcp-telemetry-store -> correlate -> ranked hypotheses -> LLM@temp0 report w/ template fallback -> docs/rca/ + docs/RCA_report.md); retriever query plans; `python -m scripts.trigger_incident` produces a real incident (chaos hook) + report
+- [x] pytest per agent: observability, SRE, RCA (tests/agents/, tests/api/test_sre_api.py)
 
 ## Phase 4 — Azure, UI, load (115–155 min)
 - [ ] Dockerfile
@@ -39,7 +39,7 @@
 
 ## Phase 5 — Harden & submit (155–180 min)
 - [~] Tune to hit KPIs: `make kpis` -> docs/kpi_report.md; 2/5 measurable KPIs pass (faithfulness, cache-hit latency). Failing: token reduction (structural, see docs/kpi_diagnosis.md), multi-hop 84%, Recall@5 0.72 (hash embedder; bge was 0.93), ASR placeholder 14.3%
-- [ ] docs/RCA_report.md
+- [x] docs/RCA_report.md (generated from a chaos-drill incident; regenerate with `python -m scripts.trigger_incident`)
 - [ ] README: live URLs + Mermaid diagrams + KPI table
 - [ ] Final push, demo script
 

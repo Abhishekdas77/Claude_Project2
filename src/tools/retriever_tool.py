@@ -49,4 +49,5 @@ def multi_hop_subgraph_retriever(seed_entities: list[str], max_hops: int = 2, qu
                    "baseline_chunk_tokens": s["baseline_chunk_tokens"], "included_chunk_tokens": s["included_chunk_tokens"],
                    "context_reduction_vs_chunks_pct": s["context_reduction_vs_chunks_pct"]},
         "stats": {k: s[k] for k in ("candidate_edges", "unique_candidate_edges", "kept_edges")},
+        "plan": r.plan,
     }

@@ -52,6 +52,7 @@ class ChaosRequest(BaseModel):
     llm_429_rate: float | None = Field(None, ge=0.0, le=1.0)
     cosmos_429_rate: float | None = Field(None, ge=0.0, le=1.0)
     fallback_429_too: bool | None = None
+    mcp_timeout_rate: float | None = Field(None, ge=0.0, le=1.0)
 
 
 class ConfigPatch(BaseModel):

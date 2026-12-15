@@ -5,6 +5,9 @@ Every call is scoped to one tenant; results are re-checked for tenant leakage be
 """
 from __future__ import annotations
 
+import json
+import logging
+import time
 from dataclasses import dataclass, field
 from typing import Any, Sequence
 
@@ -16,6 +19,8 @@ from src.pipelines.index.state import IndexState
 from src.pipelines.ingest.entity_resolver import EntityResolver, get_default_resolver
 from src.pipelines.ingest.models import Chunk
 from src.pipelines.ingest.tokens import count_tokens, reduction_pct
+
+plan_log = logging.getLogger("healthcare_rag.query_plan")   # one JSON line per graph traversal (see SeedRetrieval.plan)
 
 HOP_DECAY = 0.7  # edge score multiplier per extra hop
 
@@ -105,6 +110,7 @@ class SeedRetrieval:
     triples: list[ScoredTriple]
     chunks: list[ScoredChunk]
     stats: dict[str, Any]
+    plan: dict[str, Any] = field(default_factory=dict)   # query plan: per-seed fan-out by hop + timings (never contains query text)
 
 
 class HybridRetriever:
@@ -230,6 +236,7 @@ class HybridRetriever:
                 getattr(g.get_node(tenant_id, e.head), "name", ""), getattr(g.get_node(tenant_id, e.tail), "name", ""),
                 [seed], docs, [f"[Source: {d} | {e.edge_id}]" for d in docs])
 
+        t_start = time.perf_counter()
         resolved, missing = [], []
         for sd in seed_entities:
             nid = sd if g.get_node(tenant_id, sd) else self.resolver.canonical_id(sd)
@@ -238,10 +245,22 @@ class HybridRetriever:
 
         candidates: list[ScoredTriple] = []   # everything traversed, duplicates across seeds included
         kept: dict[str, ScoredTriple] = {}
+        per_seed_plan: list[dict[str, Any]] = []
         for sd in resolved:
+            t_seed = time.perf_counter()
             sub = g.k_hop(tenant_id, [sd], max_hops)
+            t_trav = time.perf_counter()
             per_seed = sorted((to_triple(h, sd) for h in sub.edges), key=lambda t: (-t.score, t.edge_id))
             candidates += per_seed
+            by_depth: dict[str, int] = {}
+            for d in sub.node_hops.values():
+                by_depth[str(d)] = by_depth.get(str(d), 0) + 1
+            edges_by_hop: dict[str, int] = {}
+            for h in sub.edges:
+                edges_by_hop[str(h.hop)] = edges_by_hop.get(str(h.hop), 0) + 1
+            per_seed_plan.append({"seed": sd, "nodes_by_depth": by_depth, "edges_by_hop": edges_by_hop, "edges": len(sub.edges),
+                                  "kept": min(len(per_seed), top_k_edges), "traverse_ms": round((t_trav - t_seed) * 1000, 3),
+                                  "score_ms": round((time.perf_counter() - t_trav) * 1000, 3)})
             for t in per_seed[:top_k_edges]:
                 cur = kept.get(t.edge_id)
                 if cur is None:
@@ -266,12 +285,17 @@ class HybridRetriever:
         all_cited = {cid for t in candidates for cid in t.provenance if cid in tchunks}
         baseline = sum(tchunks[c].token_count for c in all_cited)
         incl = sum(c.chunk.token_count for c in chunks)
+        plan = {"tenant_id": tenant_id, "seeds": resolved, "missing_seeds": missing, "max_hops": max_hops, "top_k_edges": top_k_edges,
+                "per_seed": per_seed_plan, "candidate_edges": len(candidates), "kept_edges": len(triples),
+                "chunks_considered": len(ev), "chunks_returned": len(chunks), "dense_rerank": q is not None,
+                "total_ms": round((time.perf_counter() - t_start) * 1000, 3)}
+        plan_log.info(json.dumps({"event": "query_plan", **plan}))
         res = SeedRetrieval(
             tenant_id, resolved, missing, {"max_hops": max_hops, "top_k_edges": top_k_edges}, triples, chunks,
             {"candidate_edges": len(candidates), "unique_candidate_edges": len({t.edge_id for t in candidates}), "kept_edges": len(triples),
              "tokens_before": before, "tokens_after": after, "token_reduction_pct": reduction_pct(before, after),
              "baseline_chunk_tokens": baseline, "included_chunk_tokens": incl,
-             "context_reduction_vs_chunks_pct": reduction_pct(baseline, after + incl)})
+             "context_reduction_vs_chunks_pct": reduction_pct(baseline, after + incl)}, plan)
         for c in res.chunks:
             if c.chunk.tenant_id != tenant_id:
                 raise TenantIsolationError(f"chunk {c.chunk.chunk_id} not in tenant {tenant_id}")

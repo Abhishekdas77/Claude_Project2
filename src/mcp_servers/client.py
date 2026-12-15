@@ -15,7 +15,9 @@ import asyncio
 import logging
 import os
 import sys
+import time
 import uuid
+from collections import deque
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
@@ -38,6 +40,7 @@ TOOLS_BY_SERVER = {
     "cosmos_graph": ("get_subgraph", "run_graph_query", "get_node"),
     "telemetry_store": ("query_metrics", "list_incidents", "get_recent_traces", "write_incident"),
 }
+MCP_EVENTS: deque[dict[str, Any]] = deque(maxlen=200)   # recent MCP tool timeouts / failures (read by the RCA agent)
 NON_RETRYABLE = (ValueError, TypeError, PermissionError, ToolException, KeyError)
 
 
@@ -80,6 +83,8 @@ class ResilientInterceptor:
                 raise
             except Exception as exc:  # timeouts, closed transports, process crashes, ExceptionGroups
                 last = exc
+                MCP_EVENTS.append({"ts": time.time(), "tool": request.name, "attempt": attempt, "retryable": retryable,
+                                   "kind": "timeout" if isinstance(exc, (asyncio.TimeoutError, TimeoutError)) else type(exc).__name__})
                 if attempt >= self.retries or not retryable:
                     break
                 delay = self.backoff_s * (2 ** attempt)
