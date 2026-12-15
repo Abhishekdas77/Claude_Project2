@@ -30,7 +30,7 @@
 - [x] pytest per agent: observability, SRE, RCA (tests/agents/, tests/api/test_sre_api.py)
 
 ## Phase 4 — Azure, UI, load (115–155 min)
-- [ ] Dockerfile
+- [~] Dockerfile + docker-compose.yml written; NOT built here (no Docker on this machine) — build and smoke-test on a Docker host
 - [ ] Wire Blob / Cosmos / Redis (BACKEND=azure)
 - [ ] Deploy to Azure Container Apps
 - [x] UI (src/ui, served at /): query console, 3D graph (3d-force-graph), DAG visualizer, ops dashboard; `python -m scripts.serve_demo` runs it offline

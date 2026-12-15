@@ -1,0 +1,31 @@
+# Local verification: app (+ UI at /) and a real Redis for the semantic cache.
+#   API_KEYS='ops=change-me-0123456789:admin:*,viewer=change-me-9876543210:user:HOSP_A' docker compose up --build
+# Keys are read from the environment / .env (git-ignored); there is deliberately no default.
+services:
+  app:
+    build: .
+    image: healthcare-graph-rag:local
+    ports: ["8000:8000"]
+    environment:
+      API_KEYS: ${API_KEYS:?set API_KEYS, e.g. ops=<16+ char secret>:admin:*}
+      REDIS_URL: redis://redis:6379/0
+      BACKEND: local
+      LLM_MODE: ${LLM_MODE:-mock}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CHAOS_ENABLED: ${CHAOS_ENABLED:-false}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8000}
+    depends_on:
+      redis: {condition: service_healthy}
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]

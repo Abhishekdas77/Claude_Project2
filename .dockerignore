@@ -1,0 +1,37 @@
+# VCS / editor / OS
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+# secrets: never bake into an image layer
+.env
+.env.*
+!.env.example
+# python cruft
+**/__pycache__
+*.pyc
+*.egg-info
+.venv
+venv
+.pytest_cache
+.ruff_cache
+.mypy_cache
+# built at image build time or runtime, never copied from the host
+data/local
+data/incident_demo
+docs/rca
+docs/RCA_report.md
+*.log
+node_modules
+# tests (only the red-team probe JSON files are needed at runtime, see Dockerfile) and load-test output
+tests/**/*.py
+tests/load
+tests/red_team/baseline
+tests/red_team/heldout
+tests/red_team/asr_report.*
+!tests/red_team/probes.json
+!tests/red_team/benign.json
+Dockerfile
+docker-compose.yml
+.dockerignore

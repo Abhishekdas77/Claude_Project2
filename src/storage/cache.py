@@ -6,7 +6,7 @@ from src.config import Settings, get_settings
 
 def make_redis(settings: Settings | None = None):
     s = settings or get_settings()
-    if s.redis_url and s.backend == "azure":
+    if s.redis_url:   # explicit URL wins in any backend (compose, Azure Cache for Redis); otherwise fakeredis
         import redis
 
         return redis.Redis.from_url(s.redis_url, decode_responses=True)
