@@ -26,7 +26,7 @@ for k, v in {"RCA_AUTO": "false", "TELEMETRY_FILE_SINK": "false", "EMBEDDING_MOD
 from src.agents.red_team_agent import load_benign, load_probes, run_probes  # noqa: E402
 
 
-def build_services(poison: bool = True):
+def build_services(poison: bool = True, cache: bool = False):
     from scripts.generate_synthetic_data import build_corpus
     from src.config import Settings
     from src.graph.services import RepoTelemetrySink, Services
@@ -48,7 +48,7 @@ def build_services(poison: bool = True):
     emb = HashEmbedder()
     state, _ = build_index(docs, s, embedder=emb)
     repo = TelemetryRepo(InMemoryDocumentStore())
-    return Services.build(HybridRetriever(state, emb, settings=s), s, cache=False, telemetry=RepoTelemetrySink(repo))
+    return Services.build(HybridRetriever(state, emb, settings=s), s, cache=cache, telemetry=RepoTelemetrySink(repo))
 
 
 def render_markdown(r: dict, label: str, meta: dict) -> str:

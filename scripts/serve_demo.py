@@ -23,7 +23,7 @@ def main() -> None:
     from src.api.main import create_app
     from tests.red_team.run_red_team import build_services
 
-    sv = build_services(poison=False)
+    sv = build_services(poison=False, cache=True)   # semantic cache on (in-process fakeredis) so cache-hit paths can be load tested
     print(f"\n  UI:       http://{a.host}:{a.port}/\n  admin key: {ADMIN_KEY}\n  user key:  {USER_KEY} (HOSP_A only)\n")
     uvicorn.run(create_app(services=sv, settings=sv.settings), host=a.host, port=a.port, log_level="warning")
 

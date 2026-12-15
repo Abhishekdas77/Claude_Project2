@@ -57,3 +57,32 @@ Re-running is safe: every resource is checked before creation, and an existing `
 - **Redis app has no auth/persistence** (internal-only cache). Use `REDIS_MODE=managed` or `existing` for TLS + auth.
 - Secrets passed as CLI arguments are briefly visible in the local process list; use Key Vault mode on shared machines.
 - Load tests (`tests/load`) should target the FQDN above once deployed.
+
+## Load testing the live deployment
+
+Files: `tests/load/k6_stress_test.js`, `tests/load/jmeter_plan.jmx`, `scripts/run_load_tests.sh`, `scripts/load_infra_probe.py`; queries come from the golden set (`python -m scripts.make_load_data`).
+
+**Before the run**
+1. The API limits each key to `RATE_LIMIT_PER_MIN` requests/min per replica (default 120), so 1000 VUs would mostly see HTTP 429. Redeploy with a high limit for the test and restore it afterwards:
+   `RATE_LIMIT_PER_MIN=1000000 infra/deploy_azure.sh --only app`
+2. Optional: `MIN_REPLICAS=2` so the first ramp is not dominated by scale-out; the CPU quota must allow `MAX_REPLICAS x 2 vCPU`.
+3. Install k6 (>= 0.54) and JMeter 5.6.x (Java 17+). Use an **admin** key (the probe reads `/telemetry/summary` and `/sre/status`).
+
+**Full run (k6 ~13 min, then JMeter throughput 10 min + endurance 25 min, about 50 min in total)**
+```bash
+export BASE_URL=https://<fqdn>            # from the deployment block above, no trailing slash
+export API_KEY=<admin key>
+export AZ_RESOURCE_GROUP=rg-hcrag AZ_APP_NAME=hcrag-api          # replica counts (needs az login)
+export COSMOS_ACCOUNT=<account> COSMOS_RG=<rg>                    # Cosmos RU / 429 metrics
+scripts/run_load_tests.sh
+```
+Shorter variants: `ONLY=k6 scripts/run_load_tests.sh`, `EN_DURATION=1200 ONLY=jmeter scripts/run_load_tests.sh`, `PROFILE=smoke ...` (about 2 min sanity check).
+Run k6 alone: `k6 run -e BASE_URL=$BASE_URL -e API_KEY=$API_KEY tests/load/k6_stress_test.js`.
+
+**Outputs** (`tests/load/results/`): `k6_summary.json`, `k6_report.html`, `jmeter_results.jtl`, `jmeter_html/index.html`, `infra_during_load.json` (server-side P95, cache stats, SRE state, replica count, Cosmos normalized-RU peak and 429s). The script ends with a one-screen summary: paste that, plus the thresholds line, back for analysis.
+
+**How to read it**
+- k6 exits 99 if a threshold fails: `http_req_duration p(95)<2500`, `http_req_failed rate<0.01`, `cache_hit_ms p(95)<400`, `citations_ok rate>0.99`.
+- `sre_non_closed`, `sre_throttled_hops` and `degraded_503` count responses carrying `X-SRE-State != closed`, `X-Max-Hops` below the requested hops, and HTTP 503. HTTP 503 counts as a failed request in `http_req_failed`.
+- Six of the 40 golden questions legitimately return `insufficient_evidence` (200, no citations) on the synthetic corpus; the checks allow that.
+- Local smoke run (not representative): load generator, API and mock LLM shared one machine.

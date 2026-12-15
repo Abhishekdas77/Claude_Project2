@@ -292,6 +292,7 @@ deploy_app() {
   else env+=("LLM_MODE=mock"); warn "no LLM key set: deploying with LLM_MODE=mock (offline stand-in model)"; fi
   [[ -n "${APPINSIGHTS_CS:-}" ]] && { secrets+=("$(secret_arg appinsights-cs "$APPINSIGHTS_CS")"); env+=("APPLICATIONINSIGHTS_CONNECTION_STRING=secretref:appinsights-cs"); }
   [[ "${CHAOS_ENABLED:-false}" == true ]] && env+=("CHAOS_ENABLED=true")
+  [[ -n "${RATE_LIMIT_PER_MIN:-}" ]] && env+=("RATE_LIMIT_PER_MIN=$RATE_LIMIT_PER_MIN")   # per key, per replica; the 120 default throttles load tests (429s)
 
   if (( exists )); then
     azo containerapp secret set -n "$APP_NAME" -g "$RESOURCE_GROUP" --secrets "${secrets[@]}" >/dev/null

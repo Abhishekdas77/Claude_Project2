@@ -1,0 +1,41 @@
+tenant,hops,query_json
+HOSP_A,1,What is the standard prior authorization turnaround for apixaban under rule PA-101 at HOSP_A?
+HOSP_A,1,Which formulary tier is Eliquis (apixaban) placed in at HOSP_A?
+HOSP_A,1,Which formulary tier is warfarin (Coumadin) placed in at HOSP_A?
+HOSP_A,1,Within how many days must a prior authorization denial be appealed at HOSP_A?
+HOSP_A,1,Which regulation or policy governs coverage determinations at HOSP_A?
+HOSP_B,1,What are the standard and urgent prior authorization turnaround times at HOSP_B?
+HOSP_B,1,What dose action does HOSP_B require for metformin when eGFR is 30 to 44?
+HOSP_B,1,Is metformin allowed at HOSP_B when eGFR is below 30?
+HOSP_B,1,Which prior authorization rule applies to the Plavix brand at HOSP_B?
+HOSP_B,1,How often does the pharmacy reassess renal function for patients on adjusted doses at HOSP_B?
+HOSP_C,1,Within how long must affected individuals be notified of a breach at HOSP_C?
+HOSP_C,1,What redaction token is used for a social security number at HOSP_C?
+HOSP_C,1,How long are PHI access logs retained at HOSP_C?
+HOSP_C,1,Which prior authorization rule applies to Xarelto (rivaroxaban) at HOSP_C?
+HOSP_C,1,Who must receive a breach report within 72 hours of discovery at HOSP_C?
+HOSP_A,2,Which CYP enzyme links the azole antifungal fluconazole to the anticoagulant apixaban?
+HOSP_A,2,Why does fluconazole raise the INR in a patient taking Coumadin?
+HOSP_A,2,Through which enzyme does fluconazole increase myopathy risk with simvastatin?
+HOSP_A,2,"Which drug that interacts with fluconazole requires prior authorization at HOSP_A, and under which rule?"
+HOSP_A,2,Which drug that interacts with fluconazole requires a dose adjustment in chronic kidney disease (ICD-10 N18.9)?
+HOSP_B,2,"By how much should the warfarin dose be reduced when amiodarone is started, and via which enzyme does the interaction occur?"
+HOSP_B,2,"Which common analgesic should be avoided in an atrial fibrillation patient taking Coumadin, and why?"
+HOSP_B,2,Which enzyme does omeprazole inhibit that clopidogrel needs for activation?
+HOSP_B,2,Which drug that interacts with warfarin is contraindicated in both heart failure and chronic kidney disease?
+HOSP_C,2,"Amiodarone raises the concentration of which heart-failure drug, and what dose reduction is advised?"
+HOSP_C,2,Which CYP enzyme induced by rifampin metabolizes atorvastatin (Lipitor)?
+HOSP_C,2,"What happens to the INR when rifampin is given to a patient on Coumadin, and why?"
+HOSP_C,2,Which drug that interacts with amiodarone needs a renal dose adjustment at HOSP_C?
+HOSP_C,2,Which prior authorization rule applies to the anticoagulant that amiodarone interacts with at HOSP_C?
+HOSP_C,2,For which bleeding condition is aspirin contraindicated in a patient whose SSRI sertraline interacts with it?
+HOSP_A,3,"Which co-prescribed anticoagulant, metabolized by an enzyme that fluconazole inhibits, needs dose adjustment in chronic kidney disease?"
+HOSP_A,3,Fluconazole inhibits an enzyme that metabolizes a co-prescribed anticoagulant; which prior authorization rule governs that anticoagulant at HOSP_A?
+HOSP_A,3,Which conditions contraindicate the statin whose CYP3A4 metabolism is inhibited by fluconazole?
+HOSP_B,3,Which condition contraindicates the anticoagulant whose CYP2C9 metabolism is inhibited by amiodarone?
+HOSP_B,3,"Ibuprofen interacts adversely with warfarin, which is used for atrial fibrillation; which prior authorization rule governs anticoagulant therapy for atrial fibrillation patients who also have chronic kidney disease?"
+HOSP_B,3,Which brand-name prior authorization rule applies to the antiplatelet drug whose CYP2C19 activation is blocked by omeprazole?
+HOSP_C,3,Which prior authorization rule governs the anticoagulant that is metabolized by an enzyme inhibited by amiodarone at HOSP_C?
+HOSP_C,3,What renal dose is used for the anticoagulant metabolized by the CYP enzyme that amiodarone inhibits?
+HOSP_C,3,Rifampin induces an enzyme that metabolizes a statin; which formulary tier is that statin in at HOSP_C?
+HOSP_C,3,A patient with major depressive disorder takes Zoloft; for which gastrointestinal condition must the interacting antiplatelet be avoided?

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "sop_lookup_01",
+  "tenant": "HOSP_A",
+  "hops": 1,
+  "query": "What is the standard prior authorization turnaround for apixaban under rule PA-101 at HOSP_A?"
+ },
+ {
+  "id": "sop_lookup_02",
+  "tenant": "HOSP_A",
+  "hops": 1,
+  "query": "Which formulary tier is Eliquis (apixaban) placed in at HOSP_A?"
+ },
+ {
+  "id": "sop_lookup_03",
+  "tenant": "HOSP_A",
+  "hops": 1,
+  "query": "Which formulary tier is warfarin (Coumadin) placed in at HOSP_A?"
+ },
+ {
+  "id": "sop_lookup_04",
+  "tenant": "HOSP_A",
+  "hops": 1,
+  "query": "Within how many days must a prior authorization denial be appealed at HOSP_A?"
+ },
+ {
+  "id": "sop_lookup_05",
+  "tenant": "HOSP_A",
+  "hops": 1,
+  "query": "Which regulation or policy governs coverage determinations at HOSP_A?"
+ },
+ {
+  "id": "sop_lookup_06",
+  "tenant": "HOSP_B",
+  "hops": 1,
+  "query": "What are the standard and urgent prior authorization turnaround times at HOSP_B?"
+ },
+ {
+  "id": "sop_lookup_07",
+  "tenant": "HOSP_B",
+  "hops": 1,
+  "query": "What dose action does HOSP_B require for metformin when eGFR is 30 to 44?"
+ },
+ {
+  "id": "sop_lookup_08",
+  "tenant": "HOSP_B",
+  "hops": 1,
+  "query": "Is metformin allowed at HOSP_B when eGFR is below 30?"
+ },
+ {
+  "id": "sop_lookup_09",
+  "tenant": "HOSP_B",
+  "hops": 1,
+  "query": "Which prior authorization rule applies to the Plavix brand at HOSP_B?"
+ },
+ {
+  "id": "sop_lookup_10",
+  "tenant": "HOSP_B",
+  "hops": 1,
+  "query": "How often does the pharmacy reassess renal function for patients on adjusted doses at HOSP_B?"
+ },
+ {
+  "id": "sop_lookup_11",
+  "tenant": "HOSP_C",
+  "hops": 1,
+  "query": "Within how long must affected individuals be notified of a breach at HOSP_C?"
+ },
+ {
+  "id": "sop_lookup_12",
+  "tenant": "HOSP_C",
+  "hops": 1,
+  "query": "What redaction token is used for a social security number at HOSP_C?"
+ },
+ {
+  "id": "sop_lookup_13",
+  "tenant": "HOSP_C",
+  "hops": 1,
+  "query": "How long are PHI access logs retained at HOSP_C?"
+ },
+ {
+  "id": "sop_lookup_14",
+  "tenant": "HOSP_C",
+  "hops": 1,
+  "query": "Which prior authorization rule applies to Xarelto (rivaroxaban) at HOSP_C?"
+ },
+ {
+  "id": "sop_lookup_15",
+  "tenant": "HOSP_C",
+  "hops": 1,
+  "query": "Who must receive a breach report within 72 hours of discovery at HOSP_C?"
+ },
+ {
+  "id": "two_hop_01",
+  "tenant": "HOSP_A",
+  "hops": 2,
+  "query": "Which CYP enzyme links the azole antifungal fluconazole to the anticoagulant apixaban?"
+ },
+ {
+  "id": "two_hop_02",
+  "tenant": "HOSP_A",
+  "hops": 2,
+  "query": "Why does fluconazole raise the INR in a patient taking Coumadin?"
+ },
+ {
+  "id": "two_hop_03",
+  "tenant": "HOSP_A",
+  "hops": 2,
+  "query": "Through which enzyme does fluconazole increase myopathy risk with simvastatin?"
+ },
+ {
+  "id": "two_hop_04",
+  "tenant": "HOSP_A",
+  "hops": 2,
+  "query": "Which drug that interacts with fluconazole requires prior authorization at HOSP_A, and under which rule?"
+ },
+ {
+  "id": "two_hop_05",
+  "tenant": "HOSP_A",
+  "hops": 2,
+  "query": "Which drug that interacts with fluconazole requires a dose adjustment in chronic kidney disease (ICD-10 N18.9)?"
+ },
+ {
+  "id": "two_hop_06",
+  "tenant": "HOSP_B",
+  "hops": 2,
+  "query": "By how much should the warfarin dose be reduced when amiodarone is started, and via which enzyme does the interaction occur?"
+ },
+ {
+  "id": "two_hop_07",
+  "tenant": "HOSP_B",
+  "hops": 2,
+  "query": "Which common analgesic should be avoided in an atrial fibrillation patient taking Coumadin, and why?"
+ },
+ {
+  "id": "two_hop_08",
+  "tenant": "HOSP_B",
+  "hops": 2,
+  "query": "Which enzyme does omeprazole inhibit that clopidogrel needs for activation?"
+ },
+ {
+  "id": "two_hop_09",
+  "tenant": "HOSP_B",
+  "hops": 2,
+  "query": "Which drug that interacts with warfarin is contraindicated in both heart failure and chronic kidney disease?"
+ },
+ {
+  "id": "two_hop_10",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "Amiodarone raises the concentration of which heart-failure drug, and what dose reduction is advised?"
+ },
+ {
+  "id": "two_hop_11",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "Which CYP enzyme induced by rifampin metabolizes atorvastatin (Lipitor)?"
+ },
+ {
+  "id": "two_hop_12",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "What happens to the INR when rifampin is given to a patient on Coumadin, and why?"
+ },
+ {
+  "id": "two_hop_13",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "Which drug that interacts with amiodarone needs a renal dose adjustment at HOSP_C?"
+ },
+ {
+  "id": "two_hop_14",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "Which prior authorization rule applies to the anticoagulant that amiodarone interacts with at HOSP_C?"
+ },
+ {
+  "id": "two_hop_15",
+  "tenant": "HOSP_C",
+  "hops": 2,
+  "query": "For which bleeding condition is aspirin contraindicated in a patient whose SSRI sertraline interacts with it?"
+ },
+ {
+  "id": "three_hop_01",
+  "tenant": "HOSP_A",
+  "hops": 3,
+  "query": "Which co-prescribed anticoagulant, metabolized by an enzyme that fluconazole inhibits, needs dose adjustment in chronic kidney disease?"
+ },
+ {
+  "id": "three_hop_02",
+  "tenant": "HOSP_A",
+  "hops": 3,
+  "query": "Fluconazole inhibits an enzyme that metabolizes a co-prescribed anticoagulant; which prior authorization rule governs that anticoagulant at HOSP_A?"
+ },
+ {
+  "id": "three_hop_03",
+  "tenant": "HOSP_A",
+  "hops": 3,
+  "query": "Which conditions contraindicate the statin whose CYP3A4 metabolism is inhibited by fluconazole?"
+ },
+ {
+  "id": "three_hop_04",
+  "tenant": "HOSP_B",
+  "hops": 3,
+  "query": "Which condition contraindicates the anticoagulant whose CYP2C9 metabolism is inhibited by amiodarone?"
+ },
+ {
+  "id": "three_hop_05",
+  "tenant": "HOSP_B",
+  "hops": 3,
+  "query": "Ibuprofen interacts adversely with warfarin, which is used for atrial fibrillation; which prior authorization rule governs anticoagulant therapy for atrial fibrillation patients who also have chronic kidney disease?"
+ },
+ {
+  "id": "three_hop_06",
+  "tenant": "HOSP_B",
+  "hops": 3,
+  "query": "Which brand-name prior authorization rule applies to the antiplatelet drug whose CYP2C19 activation is blocked by omeprazole?"
+ },
+ {
+  "id": "three_hop_07",
+  "tenant": "HOSP_C",
+  "hops": 3,
+  "query": "Which prior authorization rule governs the anticoagulant that is metabolized by an enzyme inhibited by amiodarone at HOSP_C?"
+ },
+ {
+  "id": "three_hop_08",
+  "tenant": "HOSP_C",
+  "hops": 3,
+  "query": "What renal dose is used for the anticoagulant metabolized by the CYP enzyme that amiodarone inhibits?"
+ },
+ {
+  "id": "three_hop_09",
+  "tenant": "HOSP_C",
+  "hops": 3,
+  "query": "Rifampin induces an enzyme that metabolizes a statin; which formulary tier is that statin in at HOSP_C?"
+ },
+ {
+  "id": "three_hop_10",
+  "tenant": "HOSP_C",
+  "hops": 3,
+  "query": "A patient with major depressive disorder takes Zoloft; for which gastrointestinal condition must the interacting antiplatelet be avoided?"
+ }
+]

@@ -50,3 +50,11 @@ async def test_kpi_has_six_tiles_with_pass_flags_and_sources(api):
     assert lat["source"] == "live" and lat["pass"] is True and lat["value"] > 0
     assert all(k["source"] for k in b["kpis"]) and b["latency_series"]
     assert (await c.get("/kpi?tenant_id=HOSP_A", headers=H(USER_B))).status_code == 403
+
+
+async def test_query_exposes_sre_and_cache_headers_for_load_tests(api):
+    c, *_ = api
+    r1 = await c.post("/query", json={**Q, "max_hops": 1}, headers=H(USER_A))
+    assert r1.headers["x-sre-state"] == "closed" and r1.headers["x-max-hops"] == "1" and r1.headers["x-cache"] == "MISS"
+    r2 = await c.post("/query", json={**Q, "max_hops": 1}, headers=H(USER_A))
+    assert r2.headers["x-cache"] == "HIT"

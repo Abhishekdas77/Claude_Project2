@@ -165,6 +165,10 @@ def create_app(services: Services | None = None, settings: Settings | None = Non
         m = st.get("metrics", {})
         if st.get("status") == "degraded":   # retrieval / LLM outage: surface it to clients, LBs and load tests instead of a 200
             response.status_code = 503
+        # cheap, body-free signals for load tests / proxies: SRE state, hops actually used (< requested => throttled), cache outcome
+        response.headers["X-SRE-State"] = str(st.get("circuit_state", "closed"))
+        response.headers["X-Max-Hops"] = str(st.get("hops", ""))
+        response.headers["X-Cache"] = "HIT" if st.get("cache_hit") else "MISS"
         return QueryResponse(
             request_id=request_id_var.get(), status=st.get("status", "unknown"), answer=st.get("answer", ""),
             citations=st.get("citations") or [], faithfulness=st.get("faithfulness"), hops=st["hops"], retries=st["retries"],
