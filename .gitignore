@@ -14,3 +14,4 @@ node_modules/
 # load-test raw output can be large; keep curated reports only
 tests/load/*.tmp
 data/incident_demo/
+infra/.deploy_state.env

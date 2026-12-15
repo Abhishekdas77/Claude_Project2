@@ -32,7 +32,7 @@
 ## Phase 4 — Azure, UI, load (115–155 min)
 - [~] Dockerfile + docker-compose.yml written; NOT built here (no Docker on this machine) — build and smoke-test on a Docker host
 - [ ] Wire Blob / Cosmos / Redis (BACKEND=azure)
-- [ ] Deploy to Azure Container Apps
+- [~] Deploy to Azure Container Apps: infra/deploy_azure.sh + docs/DEPLOYMENT.md written, dry-run only; NOT run against Azure (no az CLI or credentials here)
 - [x] UI (src/ui, served at /): query console, 3D graph (3d-force-graph), DAG visualizer, ops dashboard; `python -m scripts.serve_demo` runs it offline
 - [ ] k6 + JMeter runs (HTML/JSON outputs)
 - [x] Red-team: 25 probes + ASR report (tests/red_team/asr_report.md; held-out set in probes_heldout.json)

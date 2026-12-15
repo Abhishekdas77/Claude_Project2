@@ -52,6 +52,8 @@ COPY --from=deps  /opt/venv /opt/venv
 COPY --from=model /opt/hf    /opt/hf
 COPY --from=index --chown=app:app /app/data/local ./data/local
 COPY --chown=app:app src ./src
+COPY --chown=app:app scripts ./scripts
+COPY --chown=app:app data/raw ./data/raw
 COPY --chown=app:app data/eval ./data/eval
 COPY --chown=app:app data/terminology ./data/terminology
 COPY --chown=app:app docs/kpi_report.json ./docs/kpi_report.json
