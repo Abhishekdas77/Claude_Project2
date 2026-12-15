@@ -19,7 +19,7 @@ run:
 	$(PY) -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
 
 redteam:
-	$(PY) -m tests.red_team.harness
+	$(PY) -m tests.red_team.run_red_team
 
 docker:
 	docker build -t $(IMAGE) .

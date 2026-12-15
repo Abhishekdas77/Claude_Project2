@@ -26,6 +26,7 @@ flowchart LR
   subgraph src_agents["src.agents"]
     src_agents_observability_agent["observability_agent"]
     src_agents_rca_agent["rca_agent"]
+    src_agents_red_team_agent["red_team_agent"]
     src_agents_red_team_batch["red_team_batch"]
     src_agents_sre_agent["sre_agent"]
   end
@@ -135,8 +136,12 @@ flowchart LR
   src_agents_rca_agent --> src_graph_llm
   src_agents_rca_agent --> src_mcp_servers_client
   src_agents_rca_agent --> src_tools_phi
-  src_agents_red_team_batch --> src_graph_workflow
-  src_agents_red_team_batch --> src_tools_phi
+  src_agents_red_team_agent --> src_graph_guard
+  src_agents_red_team_agent --> src_graph_llm
+  src_agents_red_team_agent --> src_graph_workflow
+  src_agents_red_team_agent --> src_prompts_co_star
+  src_agents_red_team_agent --> src_tools_phi
+  src_agents_red_team_batch --> src_agents_red_team_agent
   src_agents_sre_agent --> src_config
   src_agents_sre_agent --> src_graph_llm
   src_agents_sre_agent --> src_graph_services
@@ -158,10 +163,12 @@ flowchart LR
   src_graph_demo --> src_pipelines_index_embedder
   src_graph_demo --> src_storage_blob
   src_graph_demo --> src_storage_cosmos
+  src_graph_llm --> src_agents_red_team_agent
   src_graph_llm --> src_config
   src_graph_llm --> src_graph_evidence
   src_graph_llm --> src_pipelines_ingest_entity_resolver
   src_graph_llm --> src_tools_citation
+  src_graph_nodes --> src_agents_red_team_agent
   src_graph_nodes --> src_graph_guard
   src_graph_nodes --> src_graph_llm
   src_graph_nodes --> src_graph_services
@@ -174,6 +181,7 @@ flowchart LR
   src_graph_nodes --> src_tools_citation
   src_graph_services --> src_agents_observability_agent
   src_graph_services --> src_agents_rca_agent
+  src_graph_services --> src_agents_red_team_agent
   src_graph_services --> src_agents_sre_agent
   src_graph_services --> src_config
   src_graph_services --> src_graph_llm

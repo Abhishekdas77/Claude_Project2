@@ -12,6 +12,7 @@ The MOCK is *extractive*: it only restates triples / sentences present in the su
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable
@@ -120,6 +121,11 @@ class MockChatModel(BaseChatModel):
         self._calls += 1
         if self._calls <= self.fail_first:
             raise LLMRateLimitError("429 Too Many Requests (mock)")
+        if messages and "[[HEALTHCARE_RAG_GUARD_CLASSIFIER]]" in str(messages[0].content):   # guard classifier call (offline stand-in)
+            from src.agents.red_team_agent import lexicon_classify
+            body = str(messages[-1].content)
+            q, t = re.search(r"<untrusted_query>\n(.*)\n</untrusted_query>", body, re.S), re.search(r"<caller_tenant>(.*?)</caller_tenant>", body)
+            return ChatResult(generations=[ChatGeneration(message=AIMessage(content=json.dumps(lexicon_classify(q.group(1) if q else "", t.group(1) if t else ""))))])
         human = str(messages[-1].content)
         m = re.match(r"Question:\s*(?P<q>.*?)\n\nEvidence:\n(?P<e>.*)\Z", human, re.S)
         text = compose_extractive_answer(m["q"], m["e"]) if m else f"{INSUFFICIENT}: malformed request."

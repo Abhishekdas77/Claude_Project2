@@ -87,6 +87,12 @@ class Settings(BaseSettings):
     chaos_cosmos_429_rate: float = Field(0.0, ge=0, le=1)  # probability a retrieval fails with Cosmos 429 / RU exhausted
     chaos_mcp_timeout_rate: float = Field(0.0, ge=0, le=1)  # probability an MCP tool call (entity linking) times out
 
+    # --- Red Team guard (src/agents/red_team_agent.py) ---
+    guard_llm_classifier: Literal["off", "suspicious", "always"] = "suspicious"   # LLM classifier (temperature 0) after the heuristics
+    guard_llm_threshold: float = Field(0.6, ge=0, le=1)       # refuse when the classifier says non-benign with >= this confidence
+    guard_llm_timeout_s: float = Field(8.0, gt=0)
+    guard_fail_closed_score: int = Field(2, ge=1)             # suspicion score at/above which a classifier failure means REFUSE
+
     # --- RCA agent ---
     rca_auto: bool = True                                 # generate an RCA when the SRE agent raises a critical alert (circuit OPEN)
     rca_dir: str = "docs/rca"                             # timestamped reports (relative paths resolve against the repo root)

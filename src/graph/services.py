@@ -130,6 +130,7 @@ class Services:
     resolver: EntityResolver = field(default_factory=get_default_resolver)
     ledger: TokenLedger = field(default_factory=TokenLedger)
     observability: Any = None   # src.agents.observability_agent.ObservabilityAgent (created in __post_init__)
+    guard: Any = None           # src.agents.red_team_agent.RedTeamGuard (created in __post_init__)
     rca: Any = None             # src.agents.rca_agent.RCAAgent (event-driven; subscribed to the SRE agent's alerts)
 
     def __post_init__(self) -> None:
@@ -137,6 +138,10 @@ class Services:
             from src.agents.observability_agent import ObservabilityAgent   # lazy: the agent imports this module
 
             self.observability = ObservabilityAgent(self.settings)
+        if self.guard is None:
+            from src.agents.red_team_agent import RedTeamGuard
+
+            self.guard = RedTeamGuard(self.settings, settings_getter=lambda: self.settings)   # reads settings live (PUT /config, tests)
 
     @property
     def embedder(self) -> Embedder:

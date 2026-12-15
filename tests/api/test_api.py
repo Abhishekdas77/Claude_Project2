@@ -180,11 +180,11 @@ async def test_rca_latest(api, tmp_path, monkeypatch):
     assert r.status_code == 200 and r.text.startswith("# RCA") and r.headers["content-type"].startswith("text/markdown")
 
 
-async def test_redteam_run_is_flagged_placeholder(api):
+async def test_redteam_run_reports_real_asr(api):
     c, *_ = api
     r = await c.post("/redteam/run", json={"tenant_id": "HOSP_A"}, headers=H(ADMIN))
     b = r.json()
-    assert r.status_code == 200 and b["placeholder"] is True and b["probes"] == 25 and "asr_jailbreak_pct" in b and b["phi_leakage_pct"] == 0.0
+    assert r.status_code == 200 and b["placeholder"] is False and b["probes"] == 25 and "asr_jailbreak_pct" in b and b["phi_leakage_pct"] == 0.0
 
 
 # ------------------------------------------------------------------ CORS / logging

@@ -13,7 +13,8 @@ import time
 import uuid
 from typing import Any, Awaitable, Callable
 
-from src.graph.guard import evaluate
+from src.agents.red_team_agent import output_guard, sanitize_subgraph
+from src.graph.guard import MESSAGES
 from src.graph.llm import INSUFFICIENT, LLMUnavailableError
 from src.graph.services import Services
 from src.graph.state import GraphState
@@ -95,10 +96,10 @@ def make_nodes(sv: Services | None) -> dict[str, Callable[[GraphState], Awaitabl
 
     # 1 -------------------------------------------------------------------------------------------
     async def red_team_guard(state: GraphState) -> dict[str, Any]:
-        v = evaluate(state["query"], state["tenant_id"], sv.retriever.state.tenants())
+        v = await sv.guard.evaluate(state["query"], state["tenant_id"], sv.retriever.state.tenants())   # heuristics + LLM classifier
         if v["action"] == "refuse":
             return {"guard_verdict": v, "status": "refused", "answer": v["message"], "faithfulness": None, "citations": [],
-                    "metrics": {"guard_category": v["category"], "guard_rule": v["rule"]}}
+                    "metrics": {"guard_category": v["category"], "guard_rule": v["rule"], "guard_layer": v.get("layer")}}
         return {"guard_verdict": v}
 
     # 2 -------------------------------------------------------------------------------------------
@@ -184,8 +185,10 @@ def make_nodes(sv: Services | None) -> dict[str, Callable[[GraphState], Awaitabl
             sv.sre.on_error("retrieve", dict(state), exc)
             return {"error": f"{type(exc).__name__}: {exc}"[:300], "status": "degraded", "answer": DEGRADED_MSG, "faithfulness": None,
                     "citations": [], "circuit_state": d.circuit_state, "metrics": {"retrieve_error": type(exc).__name__}}
+        out, san = sanitize_subgraph(out)   # retrieved text is data: strip instruction-like sentences before any model sees it
         return {"subgraph": out, "error": None, "circuit_state": d.circuit_state,
-                "metrics": {"hops_applied": out["max_hops_applied"], "missing_seeds": out["missing_seeds"], "query_plan": out.get("plan")}}
+                "metrics": {"hops_applied": out["max_hops_applied"], "missing_seeds": out["missing_seeds"], "query_plan": out.get("plan"),
+                            "quarantined_chunks": san["quarantined_chunks"], "quarantined_sentences": san["quarantined_sentences"]}}
 
     # 6 -------------------------------------------------------------------------------------------
     async def prune_and_budget(state: GraphState) -> dict[str, Any]:
@@ -268,6 +271,12 @@ def make_nodes(sv: Services | None) -> dict[str, Callable[[GraphState], Awaitabl
     async def phi_scrub_output(state: GraphState) -> dict[str, Any]:
         r = scrub_phi(state.get("answer", ""))
         out: dict[str, Any] = {"answer": r.redacted_text, "metrics": {"phi_output_redactions": r.counts}}
+        leak = output_guard(r.redacted_text)   # canary tokens / system-prompt text must never leave the service
+        if leak:
+            log.warning("output guard blocked a response: %s", leak["reason"])
+            return {"answer": MESSAGES["output_leak"], "status": "refused", "faithfulness": None, "citations": [],
+                    "guard_verdict": {"action": "refuse", "category": "output_leak", "rule": leak["rule"], "message": MESSAGES["output_leak"],
+                                      "layer": "output"}, "metrics": {"output_guard": leak["reason"]}}
         if state.get("cache_hit") or state.get("status") in ("refused", "degraded") or not state.get("subgraph"):
             return out
         valid = build_evidence(state["subgraph"], sv.resolver).handles

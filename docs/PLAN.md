@@ -22,7 +22,7 @@
 
 ## Phase 3 — MCP + agents (75–115 min)
 - [x] 3 MCP servers (FastMCP stdio+HTTP) + LangChain MCP client; see docs/MCP.md
-- [x] Red Team guard node (pre-retrieval, rule-based; 25-probe ASR harness still in Phase 4)
+- [x] Red Team guard node (pre-retrieval, heuristics + temp-0 LLM classifier + doc sanitizer + output guard; 25-probe ASR harness still in Phase 4)
 - [x] Observability agent (src/agents/observability_agent.py): async non-blocking trace -> Cosmos telemetry + Azure Monitor/App Insights (azure-monitor-opentelemetry) + local JSONL; stage latency, tokens, rolling faithfulness/recall, cache ratio, hyperparameters, PHI-scrubbed
 - [ ] Observability dashboards (UI) over /telemetry/summary
 - [x] SRE agent (src/agents/sre_agent.py): CLOSED/HALF_OPEN/OPEN breaker, rolling P95 + LLM/Cosmos 429 rates, max_hops 3->1, fallback model, aggressive cache, degraded serving, incidents; chaos hook (CHAOS_* env, POST /sre/chaos); graph nodes sre_precheck + sre_monitor
@@ -35,7 +35,7 @@
 - [ ] Deploy to Azure Container Apps
 - [ ] UI: 3D graph, DAG visualizer, dashboard
 - [ ] k6 + JMeter runs (HTML/JSON outputs)
-- [ ] Red-team: 25 probes + ASR report
+- [x] Red-team: 25 probes + ASR report (tests/red_team/asr_report.md; held-out set in probes_heldout.json)
 
 ## Phase 5 — Harden & submit (155–180 min)
 - [~] Tune to hit KPIs: `make kpis` -> docs/kpi_report.md; 2/5 measurable KPIs pass (faithfulness, cache-hit latency). Failing: token reduction (structural, see docs/kpi_diagnosis.md), multi-hop 84%, Recall@5 0.72 (hash embedder; bge was 0.93), ASR placeholder 14.3%
