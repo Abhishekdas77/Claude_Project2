@@ -34,7 +34,7 @@
 - [ ] Wire Blob / Cosmos / Redis (BACKEND=azure)
 - [~] Deploy to Azure Container Apps: infra/deploy_azure.sh + docs/DEPLOYMENT.md written, dry-run only; NOT run against Azure (no az CLI or credentials here)
 - [x] UI (src/ui, served at /): query console, 3D graph (3d-force-graph), DAG visualizer, ops dashboard; `python -m scripts.serve_demo` runs it offline
-- [ ] k6 + JMeter runs (HTML/JSON outputs)
+- [~] k6 + JMeter runs (HTML/JSON outputs): scripts written + smoke-tested locally (scripts/run_load_tests.sh); full run against Azure pending
 - [x] Red-team: 25 probes + ASR report (tests/red_team/asr_report.md; held-out set in probes_heldout.json)
 
 ## Phase 5 — Harden & submit (155–180 min)
